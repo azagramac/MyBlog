@@ -55,13 +55,13 @@ mkdir -p keys-lineageos
 **Generar la clave privada AVB:**
 
 ```bash
-./avbroot key generate-key -o keys-lineageos/avb.key
+tools/avbroot key generate-key -o keys-lineageos/avb.key
 ```
 
 **Generar la clave pública AVB en formato PKMD:**
 
 ```bash
-./avbroot key encode-avb \
+tools/avbroot key encode-avb \
   -k keys-lineageos/avb.key \
   -o keys-lineageos/avb_pkmd.bin
 ```
@@ -69,19 +69,19 @@ mkdir -p keys-lineageos
 **Generar la clave privada OTA:**
 
 ```bash
-./avbroot key generate-key -o keys-lineageos/ota.key
+tools/avbroot key generate-key -o keys-lineageos/ota.key
 ```
 
 **Generar el certificado OTA:**
 
 ```bash
-./avbroot key generate-cert \
+tools/avbroot key generate-cert \
   -k keys-lineageos/ota.key \
   -o keys-lineageos/ota.crt \
   --subject "CN=OTA"
 ```
 
-**Descargas:**
+**Descargas** (los binarios `avbroot`, `ksud` y el módulo LKM se guardan en la carpeta `tools/`):
 
 * KernelSU: [https://github.com/tiann/KernelSU/releases](https://github.com/tiann/KernelSU/releases)
   * APK de gestión.
@@ -94,49 +94,87 @@ mkdir -p keys-lineageos
 
 ### 🧩 A.2. Extracción de boot.img y parcheo con KernelSU LKM
 
-Extraer la partición `boot` de la ROM oficial:
+Extraer la partición `boot` de la ROM oficial al directorio actual:
 
 ```bash
-./avbroot ota extract \
-  --input rom-lineageos/lineage-23.2-20261111-nightly-Pong-signed.zip \
-  --directory /tmp/orig-boot \
+tools/avbroot ota extract \
+  --input rom-lineageos/lineage-23.2-20261125-nightly-Pong-signed.zip \
+  --directory . \
   --partition boot
+```
+
+Resultado esperado:
+
+```bash
+ls -l
+-rw-rw-r-- 1 jose jose 100663296 nov 27 13:04 boot.img
 ```
 
 Dar permisos de ejecución a `ksud`:
 
 ```bash
-chmod +x root/ksud-x86_64-unknown-linux-musl
+chmod +x tools/ksud-x86_64-unknown-linux-musl
 ```
 
 Parchear `boot.img` con el módulo KernelSU LKM:
 
 ```bash
-./root/ksud-x86_64-unknown-linux-musl boot-patch \
-  -b /tmp/orig-boot/boot.img \
-  -m root/lkm-aarch64-android12-5.10_kernelsu.ko \
-  -o root/
+tools/ksud-x86_64-unknown-linux-musl boot-patch \
+  -b ./boot.img \
+  -m tools/lkm-aarch64-android12-5.10_kernelsu.ko \
+  -o .
 ```
 
-Eliminar los archivos temporales:
+Salida esperada:
 
-```bash
-rm -rf /tmp/orig-boot
 ```
+- Preparing assets
+- Unpacking boot image
+- Adding KernelSU LKM
+- Repacking boot image
+- Output file is written to
+- ./kernelsu_patched_20261127_120548.img
+- Done!
+```
+
+{% hint style="info" %}
+El nombre del archivo parcheado incluye la fecha y hora del parcheo (`kernelsu_patched_AAAAMMDD_HHMMSS.img`). Anota el nombre exacto, ya que se utilizará en el siguiente paso.
+{% endhint %}
 
 ### ✍️ A.3. Firma de la OTA con AVBRoot
 
 Generar una nueva OTA integrando el `boot.img` parcheado y firmando las particiones con nuestras claves:
 
 ```bash
-./avbroot ota patch \
-  --input rom-lineageos/lineage-23.2-20261111-nightly-Pong-signed.zip \
-  --output rom-lineageos/lineage-23.2-20261111-nightly-Pong-avbroot-ksu.zip \
+tools/avbroot ota patch \
+  --input rom-lineageos/lineage-23.2-20261125-nightly-Pong-signed.zip \
+  --output rom-lineageos/lineage-23.2-20261125-nightly-Pong-kernelsu-signed.zip \
   --key-avb keys-lineageos/avb.key \
   --key-ota keys-lineageos/ota.key \
   --cert-ota keys-lineageos/ota.crt \
-  --prepatched root/kernelsu_patched_*.img \
+  --prepatched kernelsu_patched_20261127_120548.img \
   --clear-vbmeta-flags
+```
+
+AVBRoot solicitará la contraseña de cada clave:
+
+```
+Enter passphrase for "keys-lineageos/avb.key":
+Enter passphrase for "keys-lineageos/ota.key":
+```
+
+Salida esperada (resumida):
+
+```bash
+INFO Replacing zip entry: META-INF/com/android/otacert
+INFO Patching zip entry: payload.bin
+INFO Candidate boot images: boot, recovery, vendor_boot
+INFO Patching system image: system
+INFO Patching vbmeta images: vbmeta_system, vbmeta_vendor, vbmeta
+INFO Generating new OTA payload
+INFO Generating new OTA metadata
+INFO Verifying metadata offsets
+INFO Successfully patched OTA
 ```
 
 El argumento:
@@ -168,19 +206,41 @@ y se ha confirmado que es necesario habilitar la verificación, repetir el proce
 Verificar la integridad y las firmas de la OTA generada:
 
 ```bash
-./avbroot ota verify \
-  --input rom-lineageos/lineage-23.2-20261111-nightly-Pong-avbroot-ksu.zip \
+tools/avbroot ota verify \
+  --input rom-lineageos/lineage-23.2-20261125-nightly-Pong-kernelsu-signed.zip \
   --public-key-avb keys-lineageos/avb_pkmd.bin \
   --cert-ota keys-lineageos/ota.crt
 ```
 
+La verificación es correcta si termina con:
+
+```bash
+INFO Verifying whole-file signature
+INFO Verifying payload
+INFO Verifying partition hashes
+INFO Verifying AVB signatures
+INFO Checking recovery ramdisk's otacerts.zip
+INFO Verifying care map
+INFO OK!
+```
+
+{% hint style="info" %}
+Es normal que aparezca el aviso `WARN vbmeta_vendor is signed with public AOSP test key`. No impide la verificación.
+{% endhint %}
+
 Extraer todas las particiones firmadas para su posterior instalación mediante Fastboot:
 
 ```bash
-./avbroot ota extract \
-  --input rom-lineageos/lineage-23.2-20261111-nightly-Pong-avbroot-ksu.zip \
+tools/avbroot ota extract \
+  --input rom-lineageos/lineage-23.2-20261125-nightly-Pong-kernelsu-signed.zip \
   --directory rom-lineageos/signed-images/ \
   --all
+```
+
+Eliminar los archivos temporales del directorio de trabajo:
+
+```bash
+rm boot.img kernelsu_patched_*.img
 ```
 
 ***
@@ -192,7 +252,6 @@ Extraer todas las particiones firmadas para su posterior instalación mediante F
 Antes de comenzar, comprobar los siguientes puntos:
 
 1. **Versión del sistema:** En `Ajustes → Acerca del teléfono`, verificar que el dispositivo ejecuta Android 16 (Nothing OS 4.1).
-2. **Comprobación de hardware:** Probar llamadas, datos móviles y conexión Wi-Fi.
 3. **Bloqueo de pantalla:** Desactivar temporalmente PIN, contraseña y huella.
 4. **Aplicaciones bancarias:** Desvincular los tokens de autenticación o cerrar sesión
 5. **Cuentas:** Eliminar las cuentas de Google del dispositivo.
@@ -300,7 +359,7 @@ En el teléfono:
 En el PC:
 
 ```bash
-adb -d sideload rom-lineageos/lineage-23.2-20261111-nightly-Pong-avbroot-ksu.zip
+adb -d sideload rom-lineageos/lineage-23.2-20261125-nightly-Pong-kernelsu-signed.zip
 ```
 
 Esperar a que finalice el proceso.
@@ -318,7 +377,7 @@ Una vez de vuelta en Recovery:
 Ejecutar nuevamente en el PC:
 
 ```bash
-adb -d sideload rom-lineageos/lineage-23.2-20261111-nightly-Pong-avbroot-ksu.zip
+adb -d sideload rom-lineageos/lineage-23.2-20261125-nightly-Pong-kernelsu-signed.zip
 ```
 
 De esta manera, la ROM firmada queda instalada en ambas ranuras.
@@ -334,6 +393,16 @@ En Recovery, seleccionar:
 `Reboot system now`
 
 Completar el inicio rápido de LineageOS sin realizar todavía la configuración inicial.
+
+Tras completar con éxito el primer inicio, verificar que todo funciona correctamente:
+
+* Pantalla táctil.
+* Volumen.
+* Cámara.
+* Red móvil.
+* Wi-Fi.
+* Bluetooth.
+* Apagar y encender el teléfono.
 
 {% hint style="info" %}
 Esta configuración provisional se eliminará durante el siguiente restablecimiento de fábrica, que se produce al bloquear el bootloader.
@@ -353,7 +422,11 @@ Flashear la clave pública generada anteriormente:
 fastboot flash avb_custom_key keys-lineageos/avb_pkmd.bin
 ```
 
-### F.3. Bloquear el bootloader
+### F.3. Bloquear el bootloader (opcional)
+
+{% hint style="info" %}
+Es posible volver a bloquear el bootloader porque la clave pública `avb_pkmd.bin` coincide con la firma de la ROM instalada.
+{% endhint %}
 
 Ejecutar:
 
@@ -531,7 +604,7 @@ lineage-23.2-NUEVA-nightly-Pong-signed.zip
 Desde el PC:
 
 ```bash
-./avbroot ota extract \
+tools/avbroot ota extract \
   --input rom-lineageos/lineage-23.2-NUEVA-nightly-Pong-signed.zip \
   --directory /tmp/new-boot \
   --partition boot
@@ -542,9 +615,9 @@ Desde el PC:
 Ejecutar:
 
 ```bash
-./root/ksud-x86_64-unknown-linux-musl boot-patch \
+tools/ksud-x86_64-unknown-linux-musl boot-patch \
   -b /tmp/new-boot/boot.img \
-  -m root/lkm-aarch64-android12-5.10_kernelsu.ko \
+  -m tools/lkm-aarch64-android12-5.10_kernelsu.ko \
   -o /tmp/new-boot/
 ```
 
@@ -553,9 +626,9 @@ Ejecutar:
 Generar la nueva OTA integrando el `boot.img` parcheado:
 
 ```bash
-./avbroot ota patch \
+tools/avbroot ota patch \
   --input rom-lineageos/lineage-23.2-NUEVA-nightly-Pong-signed.zip \
-  --output rom-lineageos/lineage-23.2-NUEVA-avbroot-ksu.zip \
+  --output rom-lineageos/lineage-23.2-NUEVA-nightly-Pong-kernelsu-signed.zip \
   --key-avb keys-lineageos/avb.key \
   --key-ota keys-lineageos/ota.key \
   --cert-ota keys-lineageos/ota.crt \
@@ -568,8 +641,8 @@ Generar la nueva OTA integrando el `boot.img` parcheado:
 Verificar las firmas:
 
 ```bash
-./avbroot ota verify \
-  --input rom-lineageos/lineage-23.2-NUEVA-avbroot-ksu.zip \
+tools/avbroot ota verify \
+  --input rom-lineageos/lineage-23.2-NUEVA-nightly-Pong-kernelsu-signed.zip \
   --public-key-avb keys-lineageos/avb_pkmd.bin \
   --cert-ota keys-lineageos/ota.crt
 ```
@@ -603,7 +676,7 @@ En el teléfono:
 Desde el PC:
 
 ```bash
-adb -d sideload rom-lineageos/lineage-23.2-NUEVA-avbroot-ksu.zip
+adb -d sideload rom-lineageos/lineage-23.2-NUEVA-nightly-Pong-kernelsu-signed.zip
 ```
 
 {% hint style="info" %}
@@ -641,4 +714,4 @@ Al tratarse de una OTA firmada con el certificado personalizado `ota.crt`, Recov
 
 **Principio fundamental de mantenimiento:** conservar las claves privadas AVB y OTA originales, utilizar siempre el mismo certificado OTA y volver a parchear y firmar cada nueva compilación antes de instalarla.
 
-[^1]: 
+[^1]:
