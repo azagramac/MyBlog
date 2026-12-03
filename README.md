@@ -23,7 +23,7 @@
 | Project | Focus | Highlights |
 | :--- | :--- | :--- |
 | [🐧 **Custom Linux Kernel**](https://github.com/azagramac/linux-kernel) | OS / Kernel | Custom kernel build &amp; tuning |
-| [🛡️ **Centinela**](https://centinela.azagra.dev) | Monitoring / Sec | Security &amp; system surveillance project |
+| [🛡️ **Centinela**](https://centinela.azagra.dev) | Web / Security | Domain, security &amp; encryption analyzer |
 | [⛅️ **Breezy Weather**](https://github.com/breezy-weather/breezy-weather/releases) | Android / OSS | Weather app &amp; [Weblate localization](https://hosted.weblate.org/changes/?user=AzagraMac&action=2&action=5) |
 | [🔊 **Music App**](https://github.com/azagramac/music-app-android) | Android | Hi-Fi / Hi-Res audio player with Material 3 Expressive |
 | [🤖 **DuinoCoin Telegram Bot**](https://github.com/azagramac/DuinoCoinTelegramBot) | Bots / Crypto | Telegram integration ([Duino-Coin Apps](https://duinocoin.com/apps.html)) |
