@@ -1,25 +1,82 @@
-👨🏻‍💻 **Shares**
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e293b,100:0284c7&height=130&section=header&text=Jose%20l.%20Azagra&fontSize=42&fontColor=f8fafc&animation=twinkling" width="100%" alt="Header wave"/>
+</div>
 
- - [🐧 Custom Linux Kernel](https://github.com/azagramac/linux-kernel)
- - [🛡️ Centinela](https://centinela.azagra.dev)
- - [⛅️ Breezy-weather](https://hosted.weblate.org/changes/?user=AzagraMac&action=2&action=5) - [Android App](https://github.com/breezy-weather/breezy-weather/releases)
- - [🔊 Music](https://github.com/azagramac/music-app-android) - Android App
- - [B Duinocoin, Telegram Bot](https://duinocoin.com/apps.html) - [🤖 Telegram bot](https://github.com/azagramac/DuinoCoinTelegramBot)
- - [🐳 Wireguard docker](https://github.com/azagramac/wireguard-docker) - [🐳 AdguardHome docker](https://github.com/azagramac/adguardhome-docker)
+<p align="center">
+  <img src="https://media.tenor.com/dHk-LfzHrtwAAAAi/linux-computer.gif" width="28px" alt="Linux"/>
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=38BDF8&center=true&vCenter=true&repeat=true&width=620&lines=Custom+Linux+Kernel+%26+System+Tuning;DevSecOps+%7C+Docker+%7C+Kubernetes+%7C+Ansible;Android+Apps+%7C+Self-Hosting+%7C+Security" alt="Typing SVG"/>
+  </a>
+</p>
 
-🗒 **Tech stuff:**
-
-* ![Linux](https://img.shields.io/badge/OS-Linux-informational?style=flat&logo=linux&logoColor=white&color=2bbc8a) ![Debian](https://img.shields.io/badge/OS-Debian-informational?style=flat&logo=debian&logoColor=white&color=d70a53) ![Fedora](https://img.shields.io/badge/OS-Fedora-informational?style=flat&logo=fedora&logoColor=white&color=0B57A4) ![RedHat](https://img.shields.io/badge/OS-RedHat-informational?style=flat&logo=redhat&logoColor=white&color=CC0000) ![Ubuntu](https://img.shields.io/badge/OS-Ubuntu-informational?style=flat&logo=ubuntu&logoColor=white&color=dd4814) ![Linux Mint](https://img.shields.io/badge/OS-LinuxMint-informational?style=flat&logo=linuxmint&logoColor=white&color=3EB489) ![Macintosh](https://img.shields.io/badge/OS-MacOS-informational?style=flat&logo=apple&logoColor=white&color=aaaaaa) 
-* ![Docker](https://img.shields.io/badge/Docker-informational?style=flat&logo=docker&logoColor=white&color=0db7ed) ![Amazon AWS](https://img.shields.io/badge/Amazon%20AWS-informational?style=flat&logo=icloud&logoColor=white&color=ff9900) ![Kubernetes](https://img.shields.io/badge/Kubernetes-informational?style=flat&logo=kubernetes&logoColor=white&color=3970e4) ![Openshift](https://img.shields.io/badge/Openshift-informational?style=flat&logo=redhatopenshift&logoColor=white&color=EE0000) ![GitHub](https://img.shields.io/badge/GitHub-informational?style=flat&logo=github&logoColor=white&color=171515) ![GitLab](https://img.shields.io/badge/GitLab-informational?style=flat&logo=gitlab&logoColor=white&color=fca326) ![Snyk](https://img.shields.io/badge/Snyk-informational?style=flat&logo=snyk&logoColor=white&color=000000) ![Ansible](https://img.shields.io/badge/Ansible-informational?style=flat&logo=ansible&logoColor=white&color=000000) ![Jfrog](https://img.shields.io/badge/Jfrog-informational?style=flat&logo=jfrog&logoColor=white&color=40be46) ![SonarQube](https://img.shields.io/badge/SonarQube-informational?style=flat&logo=sonarqube&logoColor=white&color=42c2f5) ![Jenkins](https://img.shields.io/badge/Jenkins-informational?style=flat&logo=jenkins&logoColor=white&color=48728B) ![ArgoCD](https://img.shields.io/badge/ArgoCD-informational?style=flat&logo=argo&logoColor=white&color=000080) ![Arduino](https://img.shields.io/badge/Arduino-informational?style=flat&logo=arduino&logoColor=white&color=008184) ![Android](https://img.shields.io/badge/Android%20SDK-informational?style=flat&logo=android&logoColor=white&color=34a853)
+<p align="center">
+  <a href="https://github.com/azagramac"><img src="https://img.shields.io/badge/GitHub-azagramac-1e293b?style=flat-square&logo=github&logoColor=f8fafc" alt="GitHub"/></a>
+  <a href="https://hub.docker.com/repositories/azagramac"><img src="https://img.shields.io/badge/Docker%20Hub-azagramac-1e293b?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker Hub"/></a>
+  <a href="https://blog.azagra.dev"><img src="https://img.shields.io/badge/Blog-azagra.dev-1e293b?style=flat-square&logo=gitbook&logoColor=7dd3fc" alt="Blog"/></a>
+  <a href="https://keybase.io/joselazagra"><img src="https://img.shields.io/badge/Keybase-joselazagra-1e293b?style=flat-square&logo=keybase&logoColor=93c5fd" alt="Keybase"/></a>
+</p>
 
 ---
-👥 **Follow me** 
 
-[![GitHub](https://img.shields.io/badge/-github-171515?style=flat&labelColor=171515&logo=github&logoColor=white)](https://github.com/azagramac)
-[![DockerHub](https://img.shields.io/badge/-dockerhub-086dd7?style=flat&labelColor=086dd7&logo=docker&logoColor=white)](https://hub.docker.com/repositories/azagramac)
-[![Blog](https://img.shields.io/badge/-gitbook-0088cc?style=flat&labelColor=0088cc&logo=gitbook&logoColor=white)](https://blog.azagra.dev)
-[![Keybase](https://img.shields.io/badge/-keybase-3663ea?style=flat&labelColor=ff6f21&logo=keybase&logoColor=white)](https://keybase.io/joselazagra)
+## Featured Projects &amp; Contributions
 
-</a>
+| Project | Focus | Highlights |
+| :--- | :--- | :--- |
+| [🐧 **Custom Linux Kernel**](https://github.com/azagramac/linux-kernel) | OS / Kernel | Custom kernel build &amp; tuning |
+| [🛡️ **Centinela**](https://centinela.azagra.dev) | Monitoring / Sec | Security &amp; system surveillance project |
+| [⛅️ **Breezy Weather**](https://github.com/breezy-weather/breezy-weather/releases) | Android / OSS | Weather app &amp; [Weblate localization](https://hosted.weblate.org/changes/?user=AzagraMac&action=2&action=5) |
+| [🔊 **Music App**](https://github.com/azagramac/music-app-android) | Android | Hi-Fi / Hi-Res audio player with Material 3 Expressive |
+| [🤖 **DuinoCoin Telegram Bot**](https://github.com/azagramac/DuinoCoinTelegramBot) | Bots / Crypto | Telegram integration ([Duino-Coin Apps](https://duinocoin.com/apps.html)) |
+| [🐳 **WireGuard &amp; AdGuard Home**](https://github.com/azagramac/wireguard-docker) | Self-Hosting | VPN &amp; DNS filtering via Docker ([AdGuard Home](https://github.com/azagramac/adguardhome-docker)) |
 
-<p align="center"> <img src="https://komarev.com/ghpvc/?username=azagramac&label=Hello&color=0e75b6&style=flat" /> <img src="https://media.tenor.com/dHk-LfzHrtwAAAAi/linux-computer.gif" width="35px"/> </p>
+---
+
+## Tech Stack
+
+<table>
+  <tr>
+    <td align="right" valign="middle"><b>OS &amp; Platforms</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Linux-1e293b?style=flat-square&logo=linux&logoColor=FFD133" alt="Linux"/>
+      <img src="https://img.shields.io/badge/Debian-1e293b?style=flat-square&logo=debian&logoColor=C70038" alt="Debian"/>
+      <img src="https://img.shields.io/badge/Fedora-1e293b?style=flat-square&logo=fedora&logoColor=3c6eb4" alt="Fedora"/>
+      <img src="https://img.shields.io/badge/Red%20Hat-1e293b?style=flat-square&logo=redhat&logoColor=ee0000" alt="Red Hat"/>
+      <img src="https://img.shields.io/badge/Ubuntu-1e293b?style=flat-square&logo=ubuntu&logoColor=e95420" alt="Ubuntu"/>
+      <img src="https://img.shields.io/badge/macOS-1e293b?style=flat-square&logo=apple&logoColor=f8fafc" alt="macOS"/>
+      <img src="https://img.shields.io/badge/Arduino-1e293b?style=flat-square&logo=arduino&logoColor=008184" alt="Arduino"/>
+      <img src="https://img.shields.io/badge/Android%20SDK-1e293b?style=flat-square&logo=android&logoColor=34d399" alt="Android SDK"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="right" valign="middle"><b>Cloud &amp; Containers</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Docker-1e293b?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker"/>
+      <img src="https://img.shields.io/badge/AWS-1e293b?style=flat-square" alt="AWS"/>
+      <img src="https://img.shields.io/badge/Kubernetes-1e293b?style=flat-square&logo=kubernetes&logoColor=38bdf8" alt="Kubernetes"/>
+      <img src="https://img.shields.io/badge/OpenShift-1e293b?style=flat-square&logo=redhatopenshift&logoColor=38bdf8" alt="OpenShift"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="right" valign="middle"><b>CI/CD, IaC &amp; DevSecOps</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/GitHub-1e293b?style=flat-square&logo=github&logoColor=f8fafc" alt="GitHub"/>
+      <img src="https://img.shields.io/badge/GitLab-1e293b?style=flat-square&logo=gitlab&logoColor=38bdf8" alt="GitLab"/>
+      <img src="https://img.shields.io/badge/Ansible-1e293b?style=flat-square&logo=ansible&logoColor=f8fafc" alt="Ansible"/>
+      <img src="https://img.shields.io/badge/Jenkins-1e293b?style=flat-square&logo=jenkins&logoColor=38bdf8" alt="Jenkins"/>
+      <img src="https://img.shields.io/badge/ArgoCD-1e293b?style=flat-square&logo=argo&logoColor=38bdf8" alt="ArgoCD"/>
+      <img src="https://img.shields.io/badge/SonarQube-1e293b?style=flat-square&logo=sonarqube&logoColor=38bdf8" alt="SonarQube"/>
+      <img src="https://img.shields.io/badge/Snyk-1e293b?style=flat-square&logo=snyk&logoColor=38bdf8" alt="Snyk"/>
+      <img src="https://img.shields.io/badge/JFrog-1e293b?style=flat-square&logo=jfrog&logoColor=38bdf8" alt="JFrog"/>
+    </td>
+  </tr>
+</table>
+
+---
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=azagramac&label=Profile+views&color=0284c7&style=flat-square" alt="Profile views"/>
+</p>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0284c7,50:1e293b,100:0f172a&height=90&section=footer" width="100%" alt="Footer wave"/>
+</div>
