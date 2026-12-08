@@ -15,6 +15,8 @@ De forma nativa, Android solo ejecuta esta optimización en segundo plano cuando
 * **Fluidez de interfaz:** Elimina microcortes (_stuttering_) al hacer _scroll_, cargar pantallas complejas o cambiar entre aplicaciones.
 * **Almacenamiento interno:** Según el perfil elegido, los binarios compilados ocuparán más o menos espacio en `/data/app`.
 
+<figure><img src="../.gitbook/assets/1796757017067.jpg" alt=""><figcaption></figcaption></figure>
+
 ***
 
 ## 📋 Requisitos
