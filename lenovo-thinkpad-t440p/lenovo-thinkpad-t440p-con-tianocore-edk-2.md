@@ -1,6 +1,6 @@
 # Lenovo ThinkPad T440p con Tianocore EDK 2
 
-<figure><img src="../.gitbook/assets/image (229).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (228).png" alt=""><figcaption></figcaption></figure>
 
 Guía de compilación e instalación de Coreboot con el payload **TianoCore EDK II** para el Lenovo ThinkPad T440p, utilizando Debian y un programador SPI externo [CH341A](https://link.amazon/B08TKgW2F).
 

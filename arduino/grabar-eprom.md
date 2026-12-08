@@ -12,8 +12,6 @@ Material necesario:\
 \- Chips EPROM, en este ejemplo, [AM27C1024](https://es.aliexpress.com/item/1005012031312001.html)\
 \- [Software Xgpro](http://www.xgecu.com/EN/download.html?refreshed=1781909489908), actualmente [v13.16](https://www.mediafire.com/folder/hfg5kfj7euw5j/xgecu)
 
-
-
 #### 1. Borrado de EPROM
 
 Antes de grabar una EPROM es imprescindible asegurarse de que está completamente vacía. Las EPROM con ventana de cuarzo, como la **AM27C1024**, se borran mediante exposición a luz ultravioleta (UV).
@@ -29,13 +27,9 @@ Comprueba que no hay daños físicos en el chip, la ventana o las patillas, en t
 2.  Introduce la EPROM en el borrador UV (EPROM Eraser) con la ventana orientada hacia la lámpara.<br>
 
     <figure><img src="../.gitbook/assets/imagen (70).png" alt="" width="375"><figcaption></figcaption></figure>
-
-
 3.  Cierra el borrador para evitar la exposición accidental a la radiación UV.<br>
 
     <figure><img src="../.gitbook/assets/imagen (71).png" alt="" width="375"><figcaption></figcaption></figure>
-
-
 4.  Programa un tiempo de borrado de entre **15 y 30 minutos** (consulta siempre la hoja de datos del fabricante), si son usadas, mejor 30.<br>
 
     <figure><img src="../.gitbook/assets/imagen (72).png" alt="" width="375"><figcaption></figcaption></figure>
@@ -46,13 +40,11 @@ La radiación UV puede degradar gradualmente la EPROM con el paso de los años y
 
 5. Una vez finalizado el proceso, retira la EPROM del borrador.
 
-
-
 #### 2. Verificación del borrado
 
 Después del borrado, coloca la EPROM en el programador respetando la posición y ejecuta la función **Blank Check** desde Xgpro.
 
-<figure><img src="../.gitbook/assets/imagen (74).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (73).png" alt="" width="375"><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/imagen (75).png" alt=""><figcaption></figcaption></figure>
 
@@ -95,8 +87,6 @@ Una vez que la EPROM ha sido borrada correctamente y ha superado el **Blank Chec
 
     <figure><img src="../.gitbook/assets/imagen (64).png" alt=""><figcaption></figcaption></figure>
 
-
-
 {% hint style="info" %}
 **Recomendaciones**
 
@@ -110,7 +100,7 @@ Una vez que la EPROM ha sido borrada correctamente y ha superado el **Blank Chec
 
 El programador escribirá el contenido en la EPROM y mostrará el progreso del proceso. Dependiendo del tamaño del dispositivo, la grabación puede tardar desde unos segundos hasta varios minutos.
 
-<figure><img src="../.gitbook/assets/imagen (62).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (61).png" alt=""><figcaption></figcaption></figure>
 
 \
 Grabación finalizada con éxito ✅

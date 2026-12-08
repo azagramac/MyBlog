@@ -124,7 +124,7 @@ Solicita la inscripción:
 sudo mokutil --import /root/secureboot/MOK.der
 ```
 
-Introduce una contraseña temporal cuando la solicite `mokutil`. \
+Introduce una contraseña temporal cuando la solicite `mokutil`.\
 La contraseña temporal autoriza la inscripción pendiente durante el siguiente arranque. No es la contraseña de la clave privada. La inscripción debe confirmarse expresamente en MOK Manager.\
 \
 Después:
@@ -138,7 +138,7 @@ Después:
    ![](<../.gitbook/assets/image (224).png>)
 5. Introduce la contraseña temporal.
 6. Reinicia para volver a Debian.\
-   ![](<../.gitbook/assets/image (226).png>)
+   ![](<../.gitbook/assets/image (222).png>)
 
 Verifica la inscripción:
 
@@ -280,7 +280,7 @@ sudo update-grub
 ```
 
 {% hint style="info" %}
-Este paso permite regenerar la configuración de arranque para detectar la imagen del kernel instalada. \
+Este paso permite regenerar la configuración de arranque para detectar la imagen del kernel instalada.\
 \
 Ahora podemos reiniciar el sistema y arrancar con el nuevo kernel firmado.
 {% endhint %}
