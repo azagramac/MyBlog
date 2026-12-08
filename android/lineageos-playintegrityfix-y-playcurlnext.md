@@ -6,6 +6,10 @@ icon: android
 
 <figure><img src="../.gitbook/assets/imagen (4).png" alt="" width="375"><figcaption></figcaption></figure>
 
+{% hint style="warning" %}
+PlayIntegrityFix (original) + playcurlNEXT quedó obsoleto porque Google endureció Play Integrity: ya no basta con suplantar la huella (`fingerprint`),
+{% endhint %}
+
 Preparativos:
 
 * Magisk: [https://github.com/topjohnwu/Magisk/releases/tag/v28.1](https://github.com/topjohnwu/Magisk/releases/tag/v28.1)
