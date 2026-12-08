@@ -6,7 +6,7 @@
   * [Habilitar VoLTE y VoWiFi OnePlus 8T](android/habilitar-volte-y-vowifi-oneplus-8t.md)
   * [LineageOS, PlayIntegrityFix y playcurlNEXT](android/lineageos-playintegrityfix-y-playcurlnext.md)
   * [🖥️ Instalar Termux](android/instalar-termux.md)
-  * [📦 Optimizar paquetes después de instalar ROM](android/optimizar-paquetes-despues-de-instalar-rom.md)
+  * [📦 Optimizar paquetes](android/optimizar-paquetes-despues-de-instalar-rom.md)
 * [🧪 Arduino](arduino/README.md)
   * [Error LIBUSB\_ERROR\_ACCESS](arduino/error-libusb_error_access.md)
   * [Unboxing Arduino GIGA R1](arduino/unboxing-arduino-giga-r1.md)
