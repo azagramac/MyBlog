@@ -63,8 +63,7 @@ De **139 paquetes** iniciales en usuario `0`, se eliminaron **20 paquetes** medi
 
 ### 💻 4. Script
 
-````markdown
-```bash
+```shellscript
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -391,7 +390,7 @@ if [ "$MODE" = "clean" ] && [ "$REMOVED" -gt 0 ]; then
     echo "${C_YELLOW}⚠️  Automatic reboot skipped due to failures or verification warnings.${C_RESET}"
   fi
 fi
-````
+```
 
 output esperado:
 
