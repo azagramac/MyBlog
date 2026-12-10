@@ -14,7 +14,9 @@ description: >-
 En el arranque inicial por Ethernet, el asistente exige iniciar sesión con una cuenta de Google:
 
 1. 👤 **Cuenta puente:** Completar la configuración inicial con una cuenta secundaria temporal.
-2. ⚙️ **Depuración ADB:** Ir a **Ajustes → Sistema → Acerca de**, pulsar 7 veces en **Compilación**, activar la depuración por red/ADB en **Opciones para desarrolladores** y anotar la IP (`10.10.1.145:5555`).
+2. ⚙️ **Depuración ADB:** Ir a **Ajustes → Sistema → Acerca de**, pulsar 7 veces en **Compilación**, activar la depuración por red/ADB en **Opciones para desarrolladores**\
+   ![](../.gitbook/assets/captura02.png)  ![](../.gitbook/assets/captura03.png)\
+   y anotar la IP (`10.10.1.145:5555`).
 3. 🧹 **Limpieza y reinicio:** Ejecutar el script en modo `--dry`, revisar la lista, confirmar, verificar que los paquetes quedan fuera del usuario `0` sin PID activo y dejar que la cuenta atrás de 5 segundos reinicie el equipo (`adb reboot`).
 4. 🔑 **Cuenta definitiva:** Tras el reinicio, añadir la cuenta principal en **Ajustes → Cuentas e inicio de sesión**, quitar la secundaria y **evitar un Factory Reset** (restablecer de fábrica volvería a instalar los paquetes eliminados del perfil `0`).
 
