@@ -36,8 +36,6 @@ Para asegurar que las imágenes mantengan su ordenamiento, metadatos y puedan se
 genisoimage -o fotos_mdisc.iso -R -J -allow-limited-size -udf M_DISC_FOTOS/
 ```
 
-Usa el código con precaución.
-
 * **`-R -J`**: Extensiones Rock Ridge y Joliet. Mantienen los nombres largos legibles y los atributos intactos.
 * **`-udf`**: Sistema de archivos universal obligatorio para la compatibilidad con lectoras de televisión modernas.
 
@@ -53,8 +51,6 @@ Lanzar la grabación de alta precisión bit a bit
 pv -B 1g fotos_mdisc.iso | growisofs -use-the-force-luke=bufsize:1024m -dvd-compat -speed=2 -Z /dev/sr0=/dev/stdin
 ```
 
-Usa el código con precaución.
-
 * **`pv -B 1g`**: Reserva el primer escudo de 1 GB de memoria RAM para la precarga del archivo de imagen.
 * **`bufsize:1024m`**: Fuerza al motor de grabación a reservar un segundo escudo de 1 GB de RAM exclusivo para la interfaz de la unidad `/dev/sr0`.
 * **`-speed=2`**: Fuerza una velocidad baja y constante. Es crucial en M-Disc para que el láser queme la piedra de forma ultra-precisa y sin errores de refracción.
@@ -69,7 +65,5 @@ Una vez finalizada la grabación, la bandeja se abrirá automáticamente. Introd
 ```shellscript
 dd if=/dev/sr0 bs=2048 count=$(echo "$(stat -c "%s" fotos_mdisc.iso) / 2048" | bc) | sha256sum && sha256sum fotos_mdisc.iso
 ```
-
-Usa el código con precaución.
 
 * Si ambas cadenas de texto alfanuméricas coinciden, tus recuerdos han quedado inmortalizados para los próximos 1000 años.
