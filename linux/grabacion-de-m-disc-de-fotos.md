@@ -8,7 +8,9 @@ Esta documentación detalla el proceso para organizar miles de imágenes a trav�
 
 ***
 
-📂 Paso 1: Organizar las fotos automáticamente por fechasEste comando interroga los metadatos internos **EXIF** (la fecha real de captura de la lente) de cada archivo `.jpg` y los copia organizados cronológicamente sin alterar las propiedades lógicas del archivo.bash\
+#### 📂 Paso 1: Organizar las fotos automáticamente por fechas
+
+Este comando interroga los metadatos internos **EXIF** (la fecha real de captura de la lente) de cada archivo `.jpg` y los copia organizados cronológicamente sin alterar las propiedades lógicas del archivo.\
 \
 Instalar la herramienta de extracción de metadatos
 
@@ -26,7 +28,9 @@ exiftool -r '-Directory<CreateDate' -d M_DISC_FOTOS/%Y_%m_%d_Fotos -ext jpg .
 
 ***
 
-💿 Paso 2: Generar la imagen híbrida compatible (ISO)Para asegurar que las imágenes mantengan su ordenamiento, metadatos y puedan ser decodificadas tanto por sistemas modernos (UEFI/Sistemas operativos) como por electrodomésticos de salón, se genera una imagen con sistemas de archivos combinados **UDF** e **ISO9660**.bash
+#### 💿 Paso 2: Generar la imagen híbrida compatible (ISO)
+
+Para asegurar que las imágenes mantengan su ordenamiento, metadatos y puedan ser decodificadas tanto por sistemas modernos (UEFI/Sistemas operativos) como por electrodomésticos de salón, se genera una imagen con sistemas de archivos combinados **UDF** e **ISO9660**
 
 ```shellscript
 genisoimage -o fotos_mdisc.iso -R -J -allow-limited-size -udf M_DISC_FOTOS/
@@ -39,7 +43,9 @@ Usa el código con precaución.
 
 ***
 
-🚀 Paso 3: Masterización en M-Disc con Búfer Gigante en RAMDado que el M-Disc graba esculpiendo físicamente una capa de piedra sintética, el láser requiere energía constante y un flujo de datos ininterrumpido. Elevamos el colchón de seguridad a **1 Gigabyte real en la memoria RAM**.bash\
+#### 🚀 Paso 3: Masterización en M-Disc con Búfer en RAM.
+
+Dado que el M-Disc graba esculpiendo físicamente una capa de piedra sintética, el láser requiere energía constante y un flujo de datos ininterrumpido. Elevamos el colchón de seguridad a **1 Gigabyte real en la memoria RAM**.\
 \
 Lanzar la grabación de alta precisión bit a bit
 
@@ -56,7 +62,9 @@ Usa el código con precaución.
 
 ***
 
-🛡️ Paso 4: Verificación Física Bit a Bit (Post-Grabación)Una vez finalizada la grabación, la bandeja se abrirá automáticamente. Introduce de nuevo el disco para comprobar que la consistencia criptográfica del M-Disc es idéntica a la fuente original.bash
+#### 🛡️ Paso 4: Verificación Física Bit a Bit (Post-Grabación)
+
+Una vez finalizada la grabación, la bandeja se abrirá automáticamente. Introduce de nuevo el disco para comprobar que la consistencia criptográfica del M-Disc es idéntica a la fuente original.
 
 ```shellscript
 dd if=/dev/sr0 bs=2048 count=$(echo "$(stat -c "%s" fotos_mdisc.iso) / 2048" | bc) | sha256sum && sha256sum fotos_mdisc.iso
