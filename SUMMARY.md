@@ -24,6 +24,7 @@
   * [Preparar env en Debian 13](yubikey/preparar-env-en-debian-13.md)
   * [Generar claves GPG en la Yubikey](yubikey/generar-claves-gpg-en-la-yubikey.md)
 * [🐧 Linux](linux/README.md)
+  * [Grabación de M-Disc de Fotos](linux/grabacion-de-m-disc-de-fotos.md)
   * [Secure Boot: Generación de MOK, compilación de kernel y firma de módulos](linux/secure-boot-generacion-de-mok-compilacion-de-kernel-y-firma-de-modulos.md)
   * [Automatización y Monitorización de WireGuard en Debian 13](linux/automatizacion-y-monitorizacion-de-wireguard-en-debian-13.md)
   * [Instalación de VirtualBox en Debian con Secure Boot (MOK)](linux/instalacion-de-virtualbox-en-debian-con-secure-boot-mok.md)
