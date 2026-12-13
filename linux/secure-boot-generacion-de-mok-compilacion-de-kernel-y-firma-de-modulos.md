@@ -1,3 +1,7 @@
+---
+icon: lock-keyhole
+---
+
 # Secure Boot: Generación de MOK, compilación de kernel y firma de módulos
 
 <figure><img src="../.gitbook/assets/image (221).png" alt=""><figcaption></figcaption></figure>
