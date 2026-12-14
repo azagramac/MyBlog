@@ -26,13 +26,13 @@ Comprueba que no hay daños físicos en el chip, la ventana o las patillas, en t
 
 2.  Introduce la EPROM en el borrador UV (EPROM Eraser) con la ventana orientada hacia la lámpara.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (70).png" alt="" width="375"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (84).png" alt="" width="375"><figcaption></figcaption></figure>
 3.  Cierra el borrador para evitar la exposición accidental a la radiación UV.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (71).png" alt="" width="375"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (85).png" alt="" width="375"><figcaption></figcaption></figure>
 4.  Programa un tiempo de borrado de entre **15 y 30 minutos** (consulta siempre la hoja de datos del fabricante), si son usadas, mejor 30.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (72).png" alt="" width="375"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (86).png" alt="" width="375"><figcaption></figcaption></figure>
 
 {% hint style="warning" %}
 La radiación UV puede degradar gradualmente la EPROM con el paso de los años y múltiples ciclos de borrado. Por ello, se recomienda realizar únicamente el tiempo de exposición necesario y volver a cubrir la ventana con una etiqueta opaca una vez finalizada la grabación para evitar borrados accidentales por exposición prolongada a la luz solar o fuentes intensas de radiación UV.
@@ -44,11 +44,11 @@ La radiación UV puede degradar gradualmente la EPROM con el paso de los años y
 
 Después del borrado, coloca la EPROM en el programador respetando la posición y ejecuta la función **Blank Check** desde Xgpro.
 
-<figure><img src="../.gitbook/assets/imagen (73).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (87).png" alt="" width="375"><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/imagen (75).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (88).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/imagen (42).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (69).png" alt=""><figcaption></figcaption></figure>
 
 Una EPROM correctamente borrada debe devolver:
 
@@ -58,7 +58,7 @@ FF FF FF FF FF FF FF FF ...
 
 en todas sus posiciones de memoria.
 
-<figure><img src="../.gitbook/assets/imagen (38).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (68).png" alt=""><figcaption></figcaption></figure>
 
 Si el **Blank Check** falla, vuelve a introducir la EPROM en el borrador UV ([Step 1](grabar-eprom.md#id-1.-borrado-de-eprom)) durante unos minutos adicionales (5/10 minutos) y repite la comprobación hasta que toda la memoria esté a `0xFF`.
 
@@ -69,23 +69,23 @@ Una vez que la EPROM ha sido borrada correctamente y ha superado el **Blank Chec
 **Procedimiento**
 
 1. Inserta la EPROM en el zócalo ZIF del programador respetando la orientación indicada por el fabricante.\
-   ![](<../.gitbook/assets/imagen (44).png>)
+   ![](<../.gitbook/assets/imagen (71).png>)
 2. Inicia el software **Xgpro**.
 3.  Selecciona el modelo exacto de la EPROM (en este ejemplo, **AM27C1024**).<br>
 
-    <figure><img src="../.gitbook/assets/imagen (55).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (72).png" alt=""><figcaption></figcaption></figure>
 4.  Carga el fichero binario (`.bin`, `.rom`, `.img`, etc.) que deseas grabar mediante la opción **File → Open**.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (58).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (73).png" alt=""><figcaption></figcaption></figure>
 5.  Verifica que el tamaño del fichero es compatible con la capacidad de la EPROM.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (59).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (74).png" alt=""><figcaption></figcaption></figure>
 6.  Comprueba que la configuración de voltajes y parámetros de programación es la adecuada para el dispositivo seleccionado. (por defecto el programa ya lo hace automáticamente)<br>
 
-    <figure><img src="../.gitbook/assets/imagen (60).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (75).png" alt=""><figcaption></figcaption></figure>
 7.  Pulsa **PROG.** para iniciar la grabación.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (64).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (78).png" alt=""><figcaption></figcaption></figure>
 
 {% hint style="info" %}
 **Recomendaciones**
@@ -100,12 +100,12 @@ Una vez que la EPROM ha sido borrada correctamente y ha superado el **Blank Chec
 
 El programador escribirá el contenido en la EPROM y mostrará el progreso del proceso. Dependiendo del tamaño del dispositivo, la grabación puede tardar desde unos segundos hasta varios minutos.
 
-<figure><img src="../.gitbook/assets/imagen (61).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (76).png" alt=""><figcaption></figcaption></figure>
 
 \
 Grabación finalizada con éxito ✅
 
-<figure><img src="../.gitbook/assets/imagen (63).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (77).png" alt=""><figcaption></figcaption></figure>
 
 #### 4. Verificación de la grabación
 
@@ -116,11 +116,11 @@ Una vez finalizado el proceso de programación, es obligatorio realizar una veri
 1. Mantén la EPROM correctamente insertada en el programador.
 2.  En **Xgpro**, selecciona la opción **Verify**.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (66).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (80).png" alt=""><figcaption></figcaption></figure>
 3. Carga de nuevo el fichero original utilizado en la programación (_en Load, selecciona el fichero_).
 4.  Ejecuta el proceso de verificación.<br>
 
-    <figure><img src="../.gitbook/assets/imagen (67).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/imagen (81).png" alt=""><figcaption></figcaption></figure>
 
 El programador leerá el contenido completo de la EPROM y lo comparará byte a byte con el archivo cargado.
 
@@ -141,12 +141,12 @@ Para aumentar la seguridad del proceso, se puede realizar una verificación exte
 \
 Dump:<br>
 
-<figure><img src="../.gitbook/assets/imagen (68).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (82).png" alt=""><figcaption></figcaption></figure>
 
 \
 Fichero original:<br>
 
-<figure><img src="../.gitbook/assets/imagen (69).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (83).png" alt=""><figcaption></figcaption></figure>
 
 #### 5. Pruebas
 

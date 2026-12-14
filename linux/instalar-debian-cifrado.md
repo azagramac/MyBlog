@@ -138,4 +138,4 @@ detalle de como quedan las particiones creadas.
 
 Y esto es todo, ya tienes tu Debian con la particion raiz y /home cifradas con LUKS, muy recomendable en cualquier equipo que se use hoy en dia, pero mas aun si es un equipo portatil.
 
-<figure><img src="../.gitbook/assets/image (86).png" alt="" width="51"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (128).png" alt="" width="51"><figcaption></figcaption></figure>

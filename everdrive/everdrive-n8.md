@@ -1,12 +1,10 @@
 # EverDrive N8
 
-<figure><img src="../.gitbook/assets/image (4) (1) (1).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (19).png" alt="" width="375"><figcaption></figcaption></figure>
 
 [![Firmware EverDrive N8 v1.26](https://img.shields.io/badge/EverDrive%20N8%20Firmware-v1.26-blue.svg)](https://krikzz.com/pub/support/everdrive-n8/original-series/OS/)
 
 {% embed url="https://krikzz.com/our-products/legacy/edn8-72pin.html" %}
-
-
 
 **Specs:**
 
@@ -26,16 +24,16 @@
 * Save State function
 * Game Genie cheat code support.
 * Automatically backs-up saves to micro SD card. There is no need to push reset before shutting down the system.\
-  &#xNAN;_&#x46;DS is the only exception, user should push the reset button on system to get back to main menu before than shutting down the system, otherwise FDS save data will be lost._
+  \&#xNAN;_FDS is the only exception, user should push the reset button on system to get back to main menu before than shutting down the system, otherwise FDS save data will be lost._
 * Mapper support can be extended via software updates. As easy as loading new mappers files on micro SD card.
 * FAT / FAT16 / FAT32 file system formats are supported.
 * Supports micro SD cards up to 32GB.
 * Quick loading (4-8 seconds approx).
 
-<figure><img src="../.gitbook/assets/image (3) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (2) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (17).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (3) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (18).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/DSC00934.JPG" alt="PCB Everdrive N8 v1.4N"><figcaption></figcaption></figure>

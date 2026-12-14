@@ -1,10 +1,10 @@
 # Habilitar FSR en los juegos en Steam
 
-<figure><img src="../.gitbook/assets/image (30).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (74).png" alt=""><figcaption></figcaption></figure>
 
 Para habilitar el FSR ( FidelityFX Super REsolution ) solamente v1.0, en los juegos que usen Vulkan que tengamos en Steam, primero instalar Steam en nuestra distribucion Linux, en GNU/Linux Debian 12.1 va increiblemente genial.\
 \
-Al margen de la version que usemos de Proton en nuestros juegos, vamos a instalar una nueva que nos permita habilitar el FSR.&#x20;
+Al margen de la version que usemos de Proton en nuestros juegos, vamos a instalar una nueva que nos permita habilitar el FSR.
 
 ```sh
 sudo apt update && sudo apt install python3-pip -y
@@ -13,8 +13,6 @@ sudo apt update && sudo apt install python3-pip -y
 ```sh
 pip3 install protonup
 ```
-
-
 
 Ya tenemos protonup instalado. Lo lanzamos
 
@@ -33,14 +31,12 @@ Continue? (Y/N):
 ```
 
 \
-Luego podremos verificar que version tenemos instalada.&#x20;
+Luego podremos verificar que version tenemos instalada.
 
 ```sh
 $ protonup
 [INFO] GE-Proton8-16 already installed
 ```
-
-
 
 Ahora abirmos Steam, y seleccionamos un juego de nuestra biblioteca.
 
@@ -48,19 +44,17 @@ Ahora abirmos Steam, y seleccionamos un juego de nuestra biblioteca.
 Solo es posible habilitar el FSR en juegos que usen Vulkan (incluidos DXVK y VKD3D-Proton)
 {% endhint %}
 
-
-
 Seleccionamos un juego y le damos a propiedades.
 
-<figure><img src="../.gitbook/assets/image (31).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (75).png" alt=""><figcaption></figcaption></figure>
 
 En la ventana que se nos abre, en "Compatiblidad" seleccionamos el "GE-Proton" en mi caso es la version 8.16<br>
 
-<figure><img src="../.gitbook/assets/image (32).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (76).png" alt=""><figcaption></figcaption></figure>
 
-en la pestaña "General" nos desplazamos al final y vemos un campo para meter parametros. <br>
+en la pestaña "General" nos desplazamos al final y vemos un campo para meter parametros.<br>
 
-<figure><img src="../.gitbook/assets/image (33).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (77).png" alt=""><figcaption></figcaption></figure>
 
 Introducimos
 
@@ -68,8 +62,7 @@ Introducimos
 WINE_FULLSCREEN_FSR=1 WINE_FULLSCREEN_FSR_STRENGTH=1 %command%
 ```
 
-&#x20;y lanzamos el juego. Si el juego tiene configuracion de FSR, como el caso del Death Stranding, no es necesario usar esta configuracion, podemos jugar con la version del Proton8.0-3 y ajustar el FSR dentro del juego.&#x20;
+y lanzamos el juego. Si el juego tiene configuracion de FSR, como el caso del Death Stranding, no es necesario usar esta configuracion, podemos jugar con la version del Proton8.0-3 y ajustar el FSR dentro del juego.
 
 `WINE_FULLSCREEN_FSR` = 0 disable / 1 enabled\
 `WINE_FULLSCREEN_FSR_STRENGTH` = min 0, max 5, default 2. (0 is maximum sharpness, higher values mean less sharpening)
-

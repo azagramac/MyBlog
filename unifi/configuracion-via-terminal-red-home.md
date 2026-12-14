@@ -8,14 +8,14 @@ description: >-
 
 <figure><img src="../.gitbook/assets/imagen (2).png" alt="EdgeRouter 6 PoE"><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/imagen (3).png" alt="EdgeSwitch 8 PoE"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (4).png" alt="EdgeSwitch 8 PoE"><figcaption></figcaption></figure>
 
 Hardware:
 
 * EdgeRouter 6P, firmware v2.0.9-hotfix.7
 * EdgeSwitch 8-150, firmware 1.11.1-lite
 
-![](<../.gitbook/assets/imagen (41).png>) ![](../.gitbook/assets/PXL_20250906_095727029.MV.jpg)
+![](<../.gitbook/assets/imagen (54).png>) ![](../.gitbook/assets/PXL_20250906_095727029.MV.jpg)
 
 Parámetros vía consola en **EdgeRouter**:
 
@@ -273,7 +273,7 @@ Le damos permisos de ejecución, y lo ejecutamos directamente desde el router, y
 * Información de [Hardware offloading](https://help.uisp.com/hc/en-us/articles/22591077433879-EdgeRouter-Hardware-Offloading)
 * Habilitar [DDNS Cloudflare](configurar-ddns-cloudflare-en-edgerouter-4.md)
 
-<figure><img src="../.gitbook/assets/imagen (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (4).png" alt=""><figcaption></figcaption></figure>
 
 Parámetros vía consola en **EdgeSwitch**:
 
@@ -345,4 +345,4 @@ exit
 write memory
 ```
 
-<figure><img src="../.gitbook/assets/imagen (2) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (3).png" alt=""><figcaption></figcaption></figure>

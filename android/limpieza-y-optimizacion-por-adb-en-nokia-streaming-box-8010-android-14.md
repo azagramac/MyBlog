@@ -7,7 +7,7 @@ description: >-
 
 # 📺 Limpieza y optimización por ADB en Nokia Streaming Box 8010 (Android 14)
 
-<figure><img src="../.gitbook/assets/image (226).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (274).png" alt=""><figcaption></figcaption></figure>
 
 ### 🚀 1. Estrategia de arranque y cambio de cuenta
 

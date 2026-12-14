@@ -1,6 +1,6 @@
 # NeoGeo AES+
 
-<figure><img src="../.gitbook/assets/image (197).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (229).png" alt=""><figcaption></figcaption></figure>
 
 ### 🎮 KEY FEATURES — NEOGEO AES+
 
@@ -40,9 +40,7 @@
 * 📺 Cable HDMI
 * 🔌 Fuente de alimentación
 
-
-
-En la edicion blanca incluye ademas de lo anterior.&#x20;
+En la edicion blanca incluye ademas de lo anterior.
 
 * 🧩 Cartucho del juego **Metal Slug (Blanco), edición exclusiva**
 * 🎮 Arcade Stick inalámbrico (Blanco) — réplica 1:1 del original
@@ -55,8 +53,6 @@ En la edicion blanca incluye ademas de lo anterior.&#x20;
 
 {% embed url="https://www.youtube.com/watch?v=U7J0whhwi0U" %}
 
-
-
 #### Edición negra
 
 <figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
@@ -68,8 +64,6 @@ En la edicion blanca incluye ademas de lo anterior.&#x20;
 <figure><img src="../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
 
 <div><figure><img src="../.gitbook/assets/image (3).png" alt="" width="188"><figcaption><p>NeoGeo AES+ White</p></figcaption></figure> <figure><img src="../.gitbook/assets/INT_AnniversarySKU_04.webp" alt="" width="188"><figcaption><p>Stick White</p></figcaption></figure> <figure><img src="../.gitbook/assets/INT_AnniversarySKU_07.webp" alt="" width="188"><figcaption><p>Memory Card White</p></figcaption></figure> <figure><img src="../.gitbook/assets/INT_AnniversarySKU_08.webp" alt="" width="188"><figcaption><p>Metal Slug White</p></figcaption></figure></div>
-
-
 
 #### Links de compra:
 

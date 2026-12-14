@@ -1,6 +1,6 @@
 # Arquitectura de la NES
 
-<figure><img src="../.gitbook/assets/image (186).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (219).png" alt=""><figcaption></figcaption></figure>
 
 #### <br>
 
@@ -29,7 +29,7 @@ A nivel técnico:
 
 La CPU de la NES está basada en el [**MOS Technology 6502**](https://es.wikipedia.org/wiki/MOS_6502) de 8-bit que trabaja a **1.78 MHz** en sistemas NTSC o **1.66 MHz** en sistemas PAL.
 
-<figure><img src="../.gitbook/assets/image (189).png" alt="2A03 vs 6502"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (221).png" alt="2A03 vs 6502"><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/image (4).png" alt="6502" width="375"><figcaption></figcaption></figure>
 
@@ -43,7 +43,7 @@ A nivel técnico breve:
 * **Ciclo de reloj:** Generalmente 1–7 ciclos por instrucción, sin pipeline complejo ni caché.
 * **Uso histórico:** Base de CPUs en consolas como NES (2A03), Atari 2600, Commodore 64 y Apple I/II.
 
-<figure><img src="../.gitbook/assets/image (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (5).png" alt=""><figcaption></figcaption></figure>
 
 La CPU de la NES, no es un 6502 puro, es una adaptación para la NES, que incluye ademas **APU** (Audio Processing Unit).
 
@@ -77,7 +77,7 @@ En **BCD (Binary-Coded Decimal)** cada dígito decimal se codifica por separado 
 
 la **NES utiliza un cristal de cuarzo** para generar el reloj principal, y **varía según la región** (NTSC o PAL). A nivel técnico, esto afecta **CPU, PPU y APU**, porque todos derivan su reloj de ese cristal.
 
-<figure><img src="../.gitbook/assets/image (4) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
 
 | Región | Frecuencia        | Función                                                          |
 | ------ | ----------------- | ---------------------------------------------------------------- |
@@ -113,7 +113,7 @@ PPU = cristal maestro / 4 en NTSC, / 5 en PAL (aproximadamente, depende de la di
 \
 Convertir ciclos → frecuencia (Hz)
 
-<figure><img src="../.gitbook/assets/image (5).png" alt="" width="491"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (11).png" alt="" width="491"><figcaption></figcaption></figure>
 
 **Implicaciones**
 
@@ -181,9 +181,9 @@ VEE   >20]          [21]  D7
 
 Diagrama
 
-<figure><img src="../.gitbook/assets/image (185).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (218).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (2) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (6).png" alt=""><figcaption></figcaption></figure>
 
 [Ver foto en alta reolucion](https://upload.wikimedia.org/wikipedia/commons/5/5a/Nintendo-NES-Mk1-Motherboard-Top.jpg)
 
@@ -200,7 +200,7 @@ La **PPU** (Picture Processing Unit) de la NES es el **chip de vídeo** encargad
 La CPU **no dibuja píxeles**:\
 solo **configura registros**, y la PPU hace el renderizado **por hardware**, línea a línea, **sin framebuffer**.
 
-<figure><img src="../.gitbook/assets/image (187).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (220).png" alt="" width="563"><figcaption></figcaption></figure>
 
 | PPU            | Región | Clock        | Frame rate | Scanlines |
 | -------------- | ------ | ------------ | ---------- | --------- |
@@ -335,9 +335,9 @@ A nivel técnico:
 * Funciona como **autenticador de cartuchos**: la consola solo arranca si detecta un cartucho con un **CIC compatible**.
 * Cada región tenía **versiones distintas** (NTSC, PAL, JAP).
 
-<figure><img src="../.gitbook/assets/image (3) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (9).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (7).png" alt=""><figcaption></figcaption></figure>
 
 \
 En construcción

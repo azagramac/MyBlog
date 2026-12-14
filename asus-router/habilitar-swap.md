@@ -1,6 +1,6 @@
 # Habilitar swap
 
-Necesitamos tener el firmware merlin en el router, ya que nos permite habilitar la swap, ademas de un pendrive formateado en Ext4, podemos en su lugar dedicar una partición a la swap en lugar de un fichero. \
+Necesitamos tener el firmware merlin en el router, ya que nos permite habilitar la swap, ademas de un pendrive formateado en Ext4, podemos en su lugar dedicar una partición a la swap en lugar de un fichero.\
 \
 Creamos el fichero swap del tamaño deseado, en este ejemplo el tamaño es de 2Gb, si queremos asignar otro valor lo indicaríamos en Kilobytes
 
@@ -18,7 +18,7 @@ dd if=/dev/zero of=/tmp/mnt/sda1/file.swp bs=1024 count=1048576
 dd if=/dev/zero of=/tmp/mnt/sda1/file.swp bs=1024 count=4194304
 </code></pre>
 
-Con el fichero ya creado, ahora vamos a configurar para que haga uso de el.&#x20;
+Con el fichero ya creado, ahora vamos a configurar para que haga uso de el.
 
 ```sh
 mkswap /tmp/mnt/sda1/file.swp
@@ -29,8 +29,6 @@ y la activamos
 ```sh
 swapon /tmp/mnt/sda1/file.swp
 ```
-
-
 
 SI ahora hacemos un free, podemos ver que ya tenemos habilitada la swap
 
@@ -45,11 +43,9 @@ root@RT-AX88U_Pro:/#
 
 También podemos ver su estado desde la WebUI, en Tools / SysInfo
 
-<figure><img src="../.gitbook/assets/image (59).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (103).png" alt=""><figcaption></figcaption></figure>
 
-
-
-Pero si reiniciamos, no tendremos la swap habilitada, para evitar esto, creamos un script con permisos de ejecución y lo guardamos en `/jffs/scripts`&#x20;
+Pero si reiniciamos, no tendremos la swap habilitada, para evitar esto, creamos un script con permisos de ejecución y lo guardamos en `/jffs/scripts`
 
 ```sh
 #!/bin/sh
@@ -59,4 +55,4 @@ swapon /tmp/mnt/sda1/file.swp
 
 y en la WebUI, habilitamos el uso de scripts.
 
-<figure><img src="../.gitbook/assets/image (75).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (118).png" alt=""><figcaption></figcaption></figure>

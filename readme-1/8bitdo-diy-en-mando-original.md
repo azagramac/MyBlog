@@ -1,6 +1,6 @@
 # 8bitdo DIY en mando original
 
-<figure><img src="../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (48).png" alt=""><figcaption></figcaption></figure>
 
 {% embed url="https://shop.8bitdo.com/products/8bitdo-mod-kit-for-original-nes-controller-old-edition?variant=42000475717809" %}
 Para los mandos de la Nintendo NES original
@@ -50,7 +50,7 @@ Si quisiéramos actualizar, solo le damos a "**Update**"
 
 <figure><img src="../.gitbook/assets/04.png" alt=""><figcaption><p>Esperamos a que termine la actualización y desconectamos el cable USB</p></figcaption></figure>
 
-Seguimos, colocamos el puerto de carga, mucho cuidado con el.&#x20;
+Seguimos, colocamos el puerto de carga, mucho cuidado con el.
 
 <figure><img src="../.gitbook/assets/DSC00624.JPG" alt=""><figcaption></figcaption></figure>
 

@@ -2,11 +2,9 @@
 
 Montar un servidor de logs con rsyslog
 
-<figure><img src="../.gitbook/assets/image (66).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (110).png" alt=""><figcaption></figcaption></figure>
 
-
-
-Editamos el fichero `/etc/rsyslog.conf` en el servidor y descomentamos estas líneas, o solo la del protocolo que queramos usar, TCP o UDP.&#x20;
+Editamos el fichero `/etc/rsyslog.conf` en el servidor y descomentamos estas líneas, o solo la del protocolo que queramos usar, TCP o UDP.
 
 ```bash
 # provides UDP syslog reception
@@ -59,7 +57,7 @@ syslog.com"] start
 May 26 13:14:37 RasPi systemd[1]: Started System Logging Service.
 ```
 
-Ahora configuramos los clientes, añadimos esta linea poniendo la IP del servidor donde tenemos el rsyslog y reiniciamos el servicio.&#x20;
+Ahora configuramos los clientes, añadimos esta linea poniendo la IP del servidor donde tenemos el rsyslog y reiniciamos el servicio.
 
 ```sh
 *.*  @IP_SERVER_RSYSLOG:514

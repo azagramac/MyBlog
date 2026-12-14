@@ -1,6 +1,6 @@
 # Instalar Pyenv
 
-<figure><img src="../.gitbook/assets/image (65).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (109).png" alt=""><figcaption></figcaption></figure>
 
 Instalamos dependencias
 
@@ -8,7 +8,7 @@ Instalamos dependencias
 brew install openssl readline sqlite3 xz zlib tcl-tk
 ```
 
-Ahora instalamos pyenv&#x20;
+Ahora instalamos pyenv
 
 ```sh
 brew install pyenv

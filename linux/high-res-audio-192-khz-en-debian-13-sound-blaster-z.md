@@ -1,6 +1,6 @@
 # High-Res Audio 192 kHz en Debian 13: Sound Blaster Z
 
-<figure><img src="../.gitbook/assets/image (170).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (205).png" alt="" width="375"><figcaption></figcaption></figure>
 
 \
 Lo primero es instalar el firmware

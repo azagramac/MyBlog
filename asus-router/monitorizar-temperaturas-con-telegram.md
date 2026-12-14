@@ -2,9 +2,7 @@
 
 Con este sencillo script, no necesitamos tener firmware Merlin en el Asus, basta con habilitar el acceso SSH (recomiendo cambiar el puerto, por defecto es el 22), y un equipo con Linux 🐧 que tengamos 24/7, basta con una raspberryPi 🍓 o similar, en mi caso uso una [NanoPi Neo3](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO3) 🐍 que tengo como servidor docker/rsyslog
 
-
-
-El resultado seria como este, un mensaje cada 2h, lo podemos cambiar, ya que pondremos en un cron.&#x20;
+El resultado seria como este, un mensaje cada 2h, lo podemos cambiar, ya que pondremos en un cron.
 
 <figure><img src="../.gitbook/assets/Captura desde 2023-07-07 08-14-19.png" alt=""><figcaption></figcaption></figure>
 
@@ -12,9 +10,7 @@ Lo primero, habilitar el acceso SSH en el router, para ello entramos en nuestro 
 
 Entramos en Administration / System, y nos vamos al final de la pagina, en Service, aqui habilitamos el SSH, LAN Only, (ya que accederemos desde local, si vas hacerlo desde fuera, mejor por VPN), definimos un puerto, y copiamos nuestra clave ssh del servidor que vamos a usar, y guardamos los cambios.
 
-<figure><img src="../.gitbook/assets/image (51).png" alt=""><figcaption></figcaption></figure>
-
-
+<figure><img src="../.gitbook/assets/image (95).png" alt=""><figcaption></figcaption></figure>
 
 Ahora creamos un fichero de nombre `telegram.env`, y lo guardaremos donde queramos, este fichero contiene el token y chatID de nuestro Telegram, si no sabes cuales son tu token y chatID, los puedes obtener de estas cuentas de telegram:<br>
 
@@ -31,8 +27,6 @@ TOKEN=TU TOKEN
 CHAT_ID=TU CHAT ID
 ```
 
-
-
 El script, debes cambiar unos parámetros para adaptarlo a nuestra configuración
 
 ```sh
@@ -42,9 +36,7 @@ El script, debes cambiar unos parámetros para adaptarlo a nuestra configuració
     TELEGRAM_AUTH="/root/telegram.env"
 ```
 
-
-
-Y guardamos el script donde queramos.&#x20;
+Y guardamos el script donde queramos.
 
 ```sh
 #!/bin/bash
@@ -131,8 +123,6 @@ Configuramos el cron para que lo ejecute cuando deseemos, en mi caso cada 2h.
 0 */2 * * * /root/script.sh
 ```
 
-
-
 Para no saturar de accesos SSH, vamos a reutilizar o multiplexar la conexión SSH, para ello en el servidor que vamos a usar
 
 ```sh
@@ -162,4 +152,4 @@ Los comodines o tokens válidos para el nombre de archivo son los siguientes (ex
 En nuestro caso, el archivo especificado es: `%r@%h:%p`, o sea, `usuarioRemoto@hostRemoto:puerto`, lo que nos va a permitir identificar perfectamente qué archivo de socket corresponde con cada conexión remota.
 
 \
-Y ya lo tendríamos.&#x20;
+Y ya lo tendríamos.

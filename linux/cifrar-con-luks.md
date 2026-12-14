@@ -1,32 +1,28 @@
 # Cifrar con LUKS
 
-<figure><img src="../.gitbook/assets/imagen (45).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (55).png" alt=""><figcaption></figcaption></figure>
 
 LUKS (del inglés Linux Unified Key Setup, Configuración de clave unificada de Linux), completamente de código abierto, opera a nivel de núcleo y emplea el subsistema device mapper a través del módulo dm-crypt.\
 \
 En este tutorial vamos a crear una partición cifrada con autenticación desde un fichero y desde contraseña, mas adelante quiero implementar la autenticación con el modulo TPM2.
 
-
-
 Vamos a crear una partition con una longitud de clave de 512 bit y un hash de SHA-512.
 
-Supongamos que tenemos un pendrive y queremos guardar en el información sensible, nos vale un disco duro externo también.&#x20;
+Supongamos que tenemos un pendrive y queremos guardar en el información sensible, nos vale un disco duro externo también.
 
-Mi recomendación es crear al menos 2 particiones en el dispositivo externo, la primera pequeña, si puede ser de al menos 1Gb perfecto, si puedes mas, mejor, para ficheros temporales y en FAT32.&#x20;
+Mi recomendación es crear al menos 2 particiones en el dispositivo externo, la primera pequeña, si puede ser de al menos 1Gb perfecto, si puedes mas, mejor, para ficheros temporales y en FAT32.
 
 {% hint style="warning" %}
 No me guardes en esa partición la clave de la partición cifrada
 {% endhint %}
 
-y la otra partición con el tamaño restante del dispositivo, creamos una partición formateada en EXT4, esto nos da igual ahora mismo, ya que vamos crear el volumen cifrado y luego lo vamos a formatear. \
+y la otra partición con el tamaño restante del dispositivo, creamos una partición formateada en EXT4, esto nos da igual ahora mismo, ya que vamos crear el volumen cifrado y luego lo vamos a formatear.\
 \
-Aquí tengo mi HDD externo de 1Tb con 2 particiones, lo que comentaba, la primera de 32GB en FAT32, sin cifrado y la segunda con el resto de capacidad cifrada y formateada en EXT4.&#x20;
+Aquí tengo mi HDD externo de 1Tb con 2 particiones, lo que comentaba, la primera de 32GB en FAT32, sin cifrado y la segunda con el resto de capacidad cifrada y formateada en EXT4.
 
-<figure><img src="../.gitbook/assets/imagen (46).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (56).png" alt=""><figcaption></figcaption></figure>
 
-Para cifrar una partición y la autenticación con fichero, con una longitud de clave de 512 bit y un hash SHA-512, donde `/dev/sdaX` cambiarlo por la partición que os corresponda.&#x20;
-
-
+Para cifrar una partición y la autenticación con fichero, con una longitud de clave de 512 bit y un hash SHA-512, donde `/dev/sdaX` cambiarlo por la partición que os corresponda.
 
 {% hint style="info" %}
 Estos pasos formatean el contenido del dispositivo, lo que tenga se va borrar y no sera recuperable.
@@ -36,16 +32,14 @@ Estos pasos formatean el contenido del dispositivo, lo que tenga se va borrar y 
 sudo cryptsetup luksFormat --cipher=aes-xts-plain64 --key-size=512 --hash=sha512 --use-random /dev/sdaX
 ```
 
-y en un momento tendremos la partición cifrada, pero aun no hemos terminado.&#x20;
+y en un momento tendremos la partición cifrada, pero aun no hemos terminado.
 
 \
-Ahora vamos a darle formato, antes de nada debemos desbloquear la partición. Podemos poner el nombre que queramos.&#x20;
+Ahora vamos a darle formato, antes de nada debemos desbloquear la partición. Podemos poner el nombre que queramos.
 
 ```sh
 sudo cryptsetup luksOpen /dev/sdaX {nombre}
 ```
-
-
 
 Y la formateamos, en este caso de tipo ext4
 
@@ -53,17 +47,13 @@ Y la formateamos, en este caso de tipo ext4
 sudo mkfs.ext4 /dev/mapper/{nombre}
 ```
 
-
-
-La volvemos a bloquear una vez terminado el formateo de la partición.&#x20;
+La volvemos a bloquear una vez terminado el formateo de la partición.
 
 ```sh
 sudo cryptsetup luksClose {nombre}
 ```
 
-
-
-Y ya tenemos nuestro dispositivo cifrado y bien cifrado, ya puedes memorizar bien la clave, no la dejes junto con el dispositivo.&#x20;
+Y ya tenemos nuestro dispositivo cifrado y bien cifrado, ya puedes memorizar bien la clave, no la dejes junto con el dispositivo.
 
 Podemos ver la cabecera de LUKS de nuestro dispositivo con
 
@@ -122,8 +112,6 @@ Digests:
 	            ed 44 57 6d d5 94 e3 de 60 64 88 f2 f4 ab 34 bb
 ```
 
-
-
 Nos interesa de esa cabecera los puntos:
 
 ```bash
@@ -132,14 +120,10 @@ Cipher:     aes-xts-plain64
 Hash:       sha512
 ```
 
+Si conectamos nuestro disco externo, nos pedirá la contraseña para desbloquear la partición cifrada.
 
+<figure><img src="../.gitbook/assets/imagen (57).png" alt=""><figcaption></figcaption></figure>
 
-Si conectamos nuestro disco externo, nos pedirá la contraseña para desbloquear la partición cifrada.&#x20;
-
-<figure><img src="../.gitbook/assets/imagen (47).png" alt=""><figcaption></figcaption></figure>
-
-
-
-Esto lo podemos aplicar para cifrar un disco antes de instalar el sistema operativo, lo que probado Fedora 41, Anaconda si detecta el cifrado LUKS si lo has cifrado previamente y puedes instalar el sistema operativo (marcando sin cifrar), en cada inicio luego te pide las password para continuar el arranque, cuidado con cifrar /boot y EFI. Un gallifante para Fedora por el buen trabajo de integración de Anaconda con LUKS. \
+Esto lo podemos aplicar para cifrar un disco antes de instalar el sistema operativo, lo que probado Fedora 41, Anaconda si detecta el cifrado LUKS si lo has cifrado previamente y puedes instalar el sistema operativo (marcando sin cifrar), en cada inicio luego te pide las password para continuar el arranque, cuidado con cifrar /boot y EFI. Un gallifante para Fedora por el buen trabajo de integración de Anaconda con LUKS.\
 \
-En Debian 12.9 no detecta LUKS, con lo que si esta cifrado instalará encima el sistema normalmente pisando lo que tenga el disco. Mal Debian, MAL!!!&#x20;
+En Debian 12.9 no detecta LUKS, con lo que si esta cifrado instalará encima el sistema normalmente pisando lo que tenga el disco. Mal Debian, MAL!!!

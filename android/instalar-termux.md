@@ -1,8 +1,8 @@
-# 🖥️ Instalar y configurar Termux en Android
+# 🖥️ Instalar Termux
 
-<img src="../.gitbook/assets/image (72).png" alt="Logo de Termux" data-size="line"> **Termux** es un emulador de terminal y entorno Linux completo para Android que no requiere acceso *root*. Aunque existen varias vías para instalarlo, la opción recomendada es hacerlo desde <img src="../.gitbook/assets/image (69).png" alt="Logo de F-Droid" data-size="line"> **F-Droid** (o desde su repositorio oficial en GitHub), ya que la versión de Google Play lleva años desactualizada y presenta errores con los repositorios de paquetes.
+<img src="../.gitbook/assets/image (116).png" alt="Logo de Termux" data-size="line"> **Termux** es un emulador de terminal y entorno Linux completo para Android que no requiere acceso _root_. Aunque existen varias vías para instalarlo, la opción recomendada es hacerlo desde <img src="../.gitbook/assets/image (113).png" alt="Logo de F-Droid" data-size="line"> **F-Droid** (o desde su repositorio oficial en GitHub), ya que la versión de Google Play lleva años desactualizada y presenta errores con los repositorios de paquetes.
 
----
+***
 
 ## 1. Instalación desde F-Droid
 
@@ -15,11 +15,11 @@
 
 ![Búsqueda de Termux en F-Droid](../.gitbook/assets/Screenshot_20221115-152251_F-Droid.png)
 
----
+***
 
 ## 2. Configuración inicial y actualización
 
-Al abrir Termux por primera vez, actualiza tanto los índices como los paquetes base del sistema (`pkg` actúa como envoltorio de `apt` y gestiona automáticamente los *mirrors* de Termux):
+Al abrir Termux por primera vez, actualiza tanto los índices como los paquetes base del sistema (`pkg` actúa como envoltorio de `apt` y gestiona automáticamente los _mirrors_ de Termux):
 
 ```shell
 pkg update && pkg upgrade -y
@@ -31,7 +31,7 @@ Concede acceso al almacenamiento interno del dispositivo para poder compartir ar
 termux-setup-storage
 ```
 
----
+***
 
 ## 3. Instalación de paquetes esenciales
 
@@ -41,18 +41,18 @@ Instala en un solo paso las utilidades básicas de administración, red, edició
 pkg install -y termux-api termux-tools iproute2 vim curl git wget neofetch bash-completion
 ```
 
-| Paquete | Función principal |
-| :--- | :--- |
-| `termux-api` | Permite interactuar con el hardware y funciones de Android desde la terminal (portapapeles, batería, notificaciones, etc.). |
-| `termux-tools` | Utilidades propias de Termux (`termux-setup-storage`, `termux-wake-lock`, `termux-reload-settings`). |
-| `iproute2` | Herramientas modernas de red como `ip` para consultar interfaces y direcciones IP. |
-| `vim` | Editor de texto en consola. |
-| `curl` / `wget` | Descarga de archivos y peticiones HTTP/HTTPS desde terminal. |
-| `git` | Control de versiones y clonado de repositorios. |
-| `neofetch` | Muestra información del sistema y hardware en pantalla (alternativa moderna: `fastfetch`). |
-| `bash-completion` | Autocompletado inteligente con la tecla `Tab` en Bash. |
+| Paquete           | Función principal                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `termux-api`      | Permite interactuar con el hardware y funciones de Android desde la terminal (portapapeles, batería, notificaciones, etc.). |
+| `termux-tools`    | Utilidades propias de Termux (`termux-setup-storage`, `termux-wake-lock`, `termux-reload-settings`).                        |
+| `iproute2`        | Herramientas modernas de red como `ip` para consultar interfaces y direcciones IP.                                          |
+| `vim`             | Editor de texto en consola.                                                                                                 |
+| `curl` / `wget`   | Descarga de archivos y peticiones HTTP/HTTPS desde terminal.                                                                |
+| `git`             | Control de versiones y clonado de repositorios.                                                                             |
+| `neofetch`        | Muestra información del sistema y hardware en pantalla (alternativa moderna: `fastfetch`).                                  |
+| `bash-completion` | Autocompletado inteligente con la tecla `Tab` en Bash.                                                                      |
 
----
+***
 
 ## 4. Configuración y acceso por SSH
 
@@ -92,7 +92,7 @@ whoami
 passwd
 ```
 
-3. Inicia el demonio SSH en segundo plano (en Termux escucha por defecto en el puerto **8022**, ya que Android bloquea puertos inferiores a 1024 sin *root*):
+3. Inicia el demonio SSH en segundo plano (en Termux escucha por defecto en el puerto **8022**, ya que Android bloquea puertos inferiores a 1024 sin _root_):
 
 ```shell
 sshd
@@ -114,7 +114,4 @@ ip -4 addr show wlan0
 ssh usuario@ip -p 8022
 ```
 
-<figure>
-  <img src="../.gitbook/assets/image (53).png" alt="Conexión SSH activa hacia Termux">
-  <figcaption>Sesión SSH conectada al entorno Termux en Android.</figcaption>
-</figure>
+<figure><img src="../.gitbook/assets/image (97).png" alt="Conexión SSH activa hacia Termux"><figcaption><p>Sesión SSH conectada al entorno Termux en Android.</p></figcaption></figure>

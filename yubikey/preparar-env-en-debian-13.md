@@ -1,16 +1,14 @@
 # Preparar env en Debian 13
 
-En linux disponemos de unas herramientas para sacar partido a las llave Yubikey. <br>
+En linux disponemos de unas herramientas para sacar partido a las llave Yubikey.<br>
 
-<figure><img src="../.gitbook/assets/image (2) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (21).png" alt=""><figcaption></figcaption></figure>
 
 **📦 Instalación de paquetes:**
 
 ```bash
 sudo apt install -y gnupg2 scdaemon yubikey-manager pcscd pcsc-tools libccid
 ```
-
-
 
 Habilitamos el servicio
 
@@ -50,8 +48,6 @@ TriggeredBy: ● pcscd.socket
              └─5074 /usr/sbin/pcscd --foreground --auto-exit
 ```
 
-
-
 🔑 **Conectamos la Yubikey al equipo, y si ha ido bien veremo información de nuestra llave:**
 
 ```bash
@@ -79,8 +75,6 @@ YubiHSM Auth	Enabled	Enabled
 ```
 
 ✅ 🎉 Bien!!! te detecta la llave perfectamente!
-
-
 
 **⚙️ Personalización**
 
@@ -142,4 +136,4 @@ gpgconf --launch gpg-agent
 gpg --card-status
 ```
 
-y ya deberia solucionar el problema. &#x20;
+y ya deberia solucionar el problema.

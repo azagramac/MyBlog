@@ -1,6 +1,6 @@
 # Possible missing firmware /lib/firmware/amdgpu
 
-<figure><img src="../.gitbook/assets/imagen (49).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (59).png" alt=""><figcaption></figcaption></figure>
 
 Clonar el repositorio de linux-firmware
 
@@ -8,7 +8,7 @@ Clonar el repositorio de linux-firmware
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 ```
 
-de la lista que nos da el error, la copiamos, dejando solo el nombre del binario que nos falta. \
+de la lista que nos da el error, la copiamos, dejando solo el nombre del binario que nos falta.\
 \
 Ejemplo, estos son los binarios que me indicaba que no los tenia:
 
@@ -103,4 +103,3 @@ Seguramente que falte algún binario por copiar.
 {% endhint %}
 
 Y reiniciamos
-

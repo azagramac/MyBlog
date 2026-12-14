@@ -1,6 +1,6 @@
 # Arquitectura NeoGeo AES
 
-<figure><img src="../.gitbook/assets/image (195).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (227).png" alt=""><figcaption></figcaption></figure>
 
 #### Especificaciones técnicas
 
@@ -136,9 +136,6 @@
   * Datos almacenados en formato propietario pero no seguro
   * Puede ser leído/modificado con herramientas externas
 
-
-
 #### Fotos
 
-<figure><img src="../.gitbook/assets/image (196).png" alt=""><figcaption></figcaption></figure>
-
+<figure><img src="../.gitbook/assets/image (228).png" alt=""><figcaption></figcaption></figure>

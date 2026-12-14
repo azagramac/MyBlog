@@ -1,10 +1,8 @@
 # Generar claves GPG en la Yubikey
 
-<figure><img src="../.gitbook/assets/image (163).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (198).png" alt=""><figcaption></figcaption></figure>
 
-Vamos a generar una clave GPG en la propia llave con copia de seguridad de la clave privada en nuestro equipo.&#x20;
-
-
+Vamos a generar una clave GPG en la propia llave con copia de seguridad de la clave privada en nuestro equipo.
 
 Verificamos que el sistema reconoce la llave
 
@@ -39,11 +37,9 @@ Authentication key: [none]
 General key info..: [none]
 ```
 
-✅  🎉
+✅ 🎉
 
-Si tienes esta salida, continuamos.&#x20;
-
-
+Si tienes esta salida, continuamos.
 
 Ahora vamos a "entrar" en la llave para crear la clave GPG y algunos ajustes mas...
 
@@ -57,16 +53,12 @@ Ahora nos saldrá un prompt de GPG, desde el cual vamos a usar:
 gpg/card>
 ```
 
-
-
 Entramos como administrador, desde este momento eres `root` en la Yubikey
 
 ```bash
 gpg/card> admin
 Se permiten órdenes de administrador
 ```
-
-
 
 Lo primero cambiamos UIF que por defecto es: `Sign=off Decrypt=off Auth=off`
 
@@ -78,9 +70,7 @@ usage: uif N [on|off|permanent]
 
 La forma de cambiar, es `{comando} {posicion} {estado}`
 
-
-
-Marcamos como "**on**" las posiciones, Sig, Encrypt y Auth.&#x20;
+Marcamos como "**on**" las posiciones, Sig, Encrypt y Auth.
 
 ```bash
 gpg/card> uif 1 on # Signature
@@ -122,9 +112,7 @@ Authentication key: [none]
 General key info..: [none]
 ```
 
-
-
-Verificamos que "**UIF setting**" ahora están los valores en "**on**".&#x20;
+Verificamos que "**UIF setting**" ahora están los valores en "**on**".
 
 ```bash
 UIF setting ......: Sign=on Decrypt=on Auth=on
@@ -144,11 +132,9 @@ gpg/card> admin
 Se permiten órdenes de administrador
 ```
 
-<figure><img src="../.gitbook/assets/image (164).png" alt="" width="188"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (199).png" alt="" width="188"><figcaption></figcaption></figure>
 
 🔐 **Generamos la clave GPG**
-
-
 
 Lo primero que nos preguntará es si queremos copia de seguridad de la clave privada, se guardara en el sistema, si le decimos que no, la clave privada estara únicamente en la Yubikey.
 
@@ -191,7 +177,7 @@ Ha seleccionado este ID de usuario:
 ¿Cambia (N)ombre, (C)omentario, (D)irección o (V)ale/(S)alir? V
 ```
 
-Aqui tardara un poco, pero en unos segundos nos habrá generado la clave GPG.&#x20;
+Aqui tardara un poco, pero en unos segundos nos habrá generado la clave GPG.
 
 ```bash
 Es necesario generar muchos bytes aleatorios. Es una buena idea realizar
@@ -213,17 +199,13 @@ sub   rsa2048 2025-12-02 [E]
 
 Ya tienes la clave GPG generada y la copia de seguridad en el sistema. ✅ 🎉
 
-
-
 **Exportar la clave pública.** La clave que nos tenemos que fijar es la marcada como `[SC]`
 
 ```bash
 gpg --export -a {{ ID DE LA CLAVE }} > yubikey_public.asc
 ```
 
-Nos dejará el fichero en el directorio que nos encontremos, contiene la clave pública, que podemos usar en Github, etc...&#x20;
-
-
+Nos dejará el fichero en el directorio que nos encontremos, contiene la clave pública, que podemos usar en Github, etc...
 
 **Publicar la clave publica en** [keys.openpgp.org](https://keys.openpgp.org/)
 
@@ -231,27 +213,25 @@ Nos dejará el fichero en el directorio que nos encontremos, contiene la clave p
 gpg --send-keys {{ ID DE LA CLAVE }} --keyserver keys.openpgp.org
 ```
 
-Instante después es nos llegará un mail, para verificar la publicación de la clave.&#x20;
+Instante después es nos llegará un mail, para verificar la publicación de la clave.
 
-Tan solo confirmar pinchando en el link facilitado.&#x20;
+Tan solo confirmar pinchando en el link facilitado.
 
-<figure><img src="../.gitbook/assets/image (165).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (200).png" alt=""><figcaption></figcaption></figure>
 
 y si ademas queremos verificar el mail con la clave publica, nos llegara otro mail.
 
-<figure><img src="../.gitbook/assets/image (166).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (201).png" alt=""><figcaption></figcaption></figure>
 
 Ya tendremos nuestra clave pública disponible, podemos verificarla directamente entrando en la web [keys.openpgp.org](https://keys.openpgp.org/) y poniendo el id de la clave o mail
 
-<figure><img src="../.gitbook/assets/image (167).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (202).png" alt=""><figcaption></figcaption></figure>
 
-Ahora vamos a personalizarla.&#x20;
+Ahora vamos a personalizarla.
 
 ```bash
 gpg --card-edit
 ```
-
-
 
 Accedemos como admin
 

@@ -4,7 +4,7 @@ icon: lock-keyhole
 
 # Secure Boot: Generación de MOK, compilación de kernel y firma de módulos
 
-<figure><img src="../.gitbook/assets/image (221).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (266).png" alt=""><figcaption></figcaption></figure>
 
 #### 1. 🔐 Crear la clave privada y el certificado
 
@@ -118,7 +118,7 @@ Veredicto final
 
 #### 3. 🛡️ Inscribir la MOK en UEFI
 
-<figure><img src="../.gitbook/assets/image (222).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (267).png" alt=""><figcaption></figcaption></figure>
 
 La inscripción utiliza el certificado público, nunca la clave privada.
 
@@ -135,14 +135,14 @@ Después:
 
 1. Reinicia el equipo.
 2. Te saldra una pantalla en azul, MOK Manager.\
-   ![](<../.gitbook/assets/image (225).png>)
+   ![](<../.gitbook/assets/image (270).png>)
 3. Selecciona `Enroll MOK`.\
-   ![](<../.gitbook/assets/image (223).png>)
+   ![](<../.gitbook/assets/image (268).png>)
 4. Selecciona `Continue` y confirma con `Yes`.\
-   ![](<../.gitbook/assets/image (224).png>)
+   ![](<../.gitbook/assets/image (269).png>)
 5. Introduce la contraseña temporal.
 6. Reinicia para volver a Debian.\
-   ![](<../.gitbook/assets/image (222).png>)
+   ![](<../.gitbook/assets/image (267).png>)
 
 Verifica la inscripción:
 

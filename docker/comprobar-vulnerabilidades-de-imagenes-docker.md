@@ -1,6 +1,6 @@
 # Comprobar vulnerabilidades de imagenes docker
 
-<figure><img src="../.gitbook/assets/image (55).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (99).png" alt=""><figcaption></figcaption></figure>
 
 ## Instalacion del ejecutable
 
@@ -37,8 +37,6 @@ En Linux, se necesita ademas un paquete adicional.
 ```sh
 sudo apt install xdg-utils -y
 ```
-
-
 
 Nos registramos en [snyk.io](https://snyk.io) y despues de configurar nuestra cuenta, podremos hacer login
 
@@ -135,4 +133,4 @@ Tested 2 projects, 1 contained vulnerable paths.
 
 Pero aqui no acaba la cosa, tenemos un dashboard via web
 
-Entramos [https://app.snyk.io/](https://app.snyk.io/) con nuestras credenciales, y aqui podemos enlazar diferentes servicios y gestionar las imagenes.&#x20;
+Entramos [https://app.snyk.io/](https://app.snyk.io/) con nuestras credenciales, y aqui podemos enlazar diferentes servicios y gestionar las imagenes.

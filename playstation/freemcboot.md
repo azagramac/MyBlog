@@ -1,6 +1,6 @@
 # FreeMCBoot
 
-<figure><img src="../.gitbook/assets/imagen (27).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (41).png" alt=""><figcaption></figcaption></figure>
 
 Free McBoot es un exploit que reemplaza el menú principal de tu PS2 sin tener que modificarla físicamente y permite usar homebrews, se instala en la Memory Card (oficial a ser posible)
 
@@ -127,7 +127,7 @@ Estas lineas, que no contienen valor algunos, son las que añaden la versión en
 Así seria por defecto.\
 Vemos el titulo de "Free MCBoot", la versión \[Version xxxxxx], vemos unas flechas que parpadean en ambos lados de las opciones, ademas de los botones en cada extremo de la pantalla.
 
-<figure><img src="../.gitbook/assets/imagen (29).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (43).png" alt=""><figcaption></figcaption></figure>
 
 ```
 OSDSYS_menu_top_delimiter = y-99FreeMcBoot              c0[r0.80Version %VER%r0.00]y-00
@@ -136,7 +136,7 @@ OSDSYS_menu_bottom_delimiter = c0r0.60y+99Use o006/o007 to browse listy-00
 
 y así un menú limpio, como es la consola originalmente pero añadiendo nuevas opciones sin romper la estética original.
 
-<figure><img src="../.gitbook/assets/imagen (34).png" alt=""><figcaption><p>OSD</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (48).png" alt=""><figcaption><p>OSD</p></figcaption></figure>
 
 ```sh
 OSDSYS_menu_top_delimiter =

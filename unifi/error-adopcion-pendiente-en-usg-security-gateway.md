@@ -22,6 +22,6 @@ Si seguimos con problemas de adopcion, debemos entrar por ssh en el USG con las 
 set-inform IP_UNIFI_CONTROLLLER
 ```
 
-Como ultimo caso, deberas restaurarlo desde 0 por medio del boton reset (2) presionandolo durante 10s.&#x20;
+Como ultimo caso, deberas restaurarlo desde 0 por medio del boton reset (2) presionandolo durante 10s.
 
-<figure><img src="../.gitbook/assets/image (70).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (114).png" alt=""><figcaption></figcaption></figure>

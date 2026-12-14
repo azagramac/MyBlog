@@ -1,6 +1,6 @@
 # Jellyfin for NAS Synology
 
-<figure><img src="../.gitbook/assets/imagen (50).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (62).png" alt=""><figcaption></figcaption></figure>
 
 Jellyfin desplegado en un contenedor en NAS Synology (DS423+) con DSM 7.2 y aceleración por hardware habilitada.
 
@@ -8,11 +8,11 @@ Lo primero es instalar el modulo en el NAS si no lo tenemos.
 
 Entramos en "Centro de paquetes" y buscamos "Container manager" o "docker" y lo instalamos.
 
-<figure><img src="../.gitbook/assets/imagen (53).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (63).png" alt=""><figcaption></figcaption></figure>
 
 Abrimos Container manager y seleccionamos "**Proyecto**"
 
-<figure><img src="../.gitbook/assets/imagen (54).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (64).png" alt=""><figcaption></figcaption></figure>
 
 Pegamos el código de docker-compose
 
@@ -66,7 +66,7 @@ Ajusta `volumes` para que monte las unidades que corresponda y el `mem_limit: 10
 
 Una vez creado descargara la imagen y levantara el contenedor.
 
-<figure><img src="../.gitbook/assets/imagen (56).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (65).png" alt=""><figcaption></figcaption></figure>
 
 Ya le indicamos el dispositivo para habilitar la aceleración por hardware.
 
@@ -92,7 +92,7 @@ videodriver:x:937:
 
 Podemos ver su estado.
 
-<figure><img src="../.gitbook/assets/imagen (57).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/imagen (66).png" alt=""><figcaption></figcaption></figure>
 
 Entramos en el interfaz web de jellyfin `http://IP-NAS:8096/web/#/dashboard/playback/transcoding`
 

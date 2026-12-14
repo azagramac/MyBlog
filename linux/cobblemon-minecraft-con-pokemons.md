@@ -1,18 +1,18 @@
 # Cobblemon, Minecraft con Pokemons
 
-<figure><img src="../.gitbook/assets/image (219).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (264).png" alt=""><figcaption></figcaption></figure>
 
-**Descargamos el instalador de** [**NeoForge**](https://neoforged.net/) \
+**Descargamos el instalador de** [**NeoForge**](https://neoforged.net/)\
 \
 para la versión de Minecracft que queremos usar, la 1.21.1 y la ultima stable de NeoForge, la version Fabric me ha dado muchos problemas de rendimiento.
 
-<figure><img src="../.gitbook/assets/image (215).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (260).png" alt=""><figcaption></figcaption></figure>
 
 **Descargar** [**Cabblemon**](https://modrinth.com/mod/cobblemon)**, version NeoForge**
 
 Importante, la version de Minecraft soportada actualmente es la 1.21.1, la ultima es la 26.3, esa no sirve. Descargamos tambien las dependencias.
 
-<figure><img src="../.gitbook/assets/image (214).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (259).png" alt=""><figcaption></figcaption></figure>
 
 \
 Necesitamos tener Java instalado, bien la version OpenJDK o la version de Oracle JDK
@@ -30,9 +30,9 @@ Con los artefactos .jar descargados, instalamos NeoForge
 $ java -jar neoforge-21.1.251-installer.jar
 ```
 
-y nos saldrá la ventana del instalador.&#x20;
+y nos saldrá la ventana del instalador.
 
-<figure><img src="../.gitbook/assets/image (217).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (262).png" alt=""><figcaption></figcaption></figure>
 
 Seleccionamos Install Client si vamos a jugar en local, en nuestro equipo, el sistema detectara la instalación de minecraft y le damos a "**Proceed**".
 
@@ -47,19 +47,17 @@ total 142912
 -rw-rw-r-- 1 jose jose   7279264 sep 25 19:47 kotlinforforge-5.12.0-all.jar
 ```
 
-
-
 Y ahora ya podemos abrir Minecraft
 
-<figure><img src="../.gitbook/assets/image (216).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (261).png" alt=""><figcaption></figcaption></figure>
 
 Antes de nada vamos hacer unos ajustes, pinchamos en los 3 "..." de NeoForge y le damos a "**Editar**"
 
-<figure><img src="../.gitbook/assets/image (218).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (263).png" alt=""><figcaption></figcaption></figure>
 
 Le indicamos el ejecutable de Java, en mi caso: `/lib/jvm/default-java/bin/java`
 
-Y los argumentos, es un mod pesado.&#x20;
+Y los argumentos, es un mod pesado.
 
 ```shellscript
 -Xms12G -Xmx16G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:G1HeapRegionSize=16M -XX:+DisableExplicitGC

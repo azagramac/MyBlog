@@ -2,13 +2,11 @@
 
 <figure><img src="../.gitbook/assets/imagen (1).png" alt=""><figcaption></figcaption></figure>
 
-Vamos a configurar la VPN de WireGuard en el EdgeRouter 6P /  EdgeRouter 4
+Vamos a configurar la VPN de WireGuard en el EdgeRouter 6P / EdgeRouter 4
 
 {% hint style="info" %}
 Realizado en firmware **v2.0.9-hotfix.7,** en la nueva version v3.0.0 incluye de serie wireguard, los comandos son los mismos.
 {% endhint %}
-
-
 
 Primero de todo, nos conectamos por terminal al router
 
@@ -33,28 +31,22 @@ Welcome to EdgeOS
 ubnt@EdgeRouter-4:~$
 </code></pre>
 
-
-
 Con el fin de tener todo organizado, creamos una carpeta de nombre `wireguard` en `/home/$user`
 
 ```sh
 mkdir wireguard && cd wireguard
 ```
 
-
-
 ### Descargar e instalar wireguard
 
 Ahora, descargamos el paquete de wireguard para el EdgeRouter 4 (válido para el 6P, también hay otros modelos disponibles)
 
-<figure><img src="../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1).png" alt="" width="128"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (33).png" alt="" width="128"><figcaption></figcaption></figure>
 
 Repositorio oficial de WireGuard para EdgeOS: [https://github.com/WireGuard/wireguard-vyatta-ubnt/releases](https://github.com/WireGuard/wireguard-vyatta-ubnt/releases)
 
 <pre class="language-sh"><code class="lang-sh"><strong>curl -OL https://github.com/WireGuard/wireguard-vyatta-ubnt/releases/download/1.0.20220627-1/e300-v2-v1.0.20220627-v1.0.20210914.deb
 </strong></code></pre>
-
-
 
 Ya con el paquete descargado, lo instalamos
 
@@ -69,11 +61,9 @@ ubnt@EdgeRouter-4:~$ sudo wg --version
 wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/
 ```
 
-
-
 ### Generar claves
 
-<figure><img src="../.gitbook/assets/image (3) (1) (1) (1) (1) (1) (1).png" alt="" width="128"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (34).png" alt="" width="128"><figcaption></figcaption></figure>
 
 Generamos las clave privada y pública y tambien la preshared-key
 
@@ -92,9 +82,7 @@ total 12
 -rw-r--r--    1 ubnt     vyattacf        45 Dec 31 02:13 wireguard.pub
 ```
 
-
-
-### Configuracion parte servidor.&#x20;
+### Configuracion parte servidor.
 
 Ahora definiremos las reglas del firewall.
 
@@ -108,7 +96,7 @@ commit ;save
 ```
 
 {% hint style="success" %}
-El puerto `51820`, es por defecto, pero por seguridad mejor utiliza otro.&#x20;
+El puerto `51820`, es por defecto, pero por seguridad mejor utiliza otro.
 {% endhint %}
 
 ### Configurar Interface `wg0`
@@ -128,16 +116,12 @@ En `address`, introduce la IP que quieras usar como servidor de wireguard, y ase
 {% endhint %}
 
 {% hint style="info" %}
-Te habrás fijado que la opción `route-allowed-ips` está en `false`, es porque vamos a establecer acceso a la LAN.&#x20;
+Te habrás fijado que la opción `route-allowed-ips` está en `false`, es porque vamos a establecer acceso a la LAN.
 {% endhint %}
-
-
 
 ### Configuración de peers, tantos como necesites.
 
-Ya tenemos la parte servidor configurado, ahora toca generar los clientes (peers).&#x20;
-
-
+Ya tenemos la parte servidor configurado, ahora toca generar los clientes (peers).
 
 Generamos la clave privada y pública de nuestra peer, (aquí podemos generar tantas como queramos.)
 
@@ -145,17 +129,13 @@ Generamos la clave privada y pública de nuestra peer, (aquí podemos generar ta
 wg genkey | tee /home/ubnt/wireguard/peer1.key | wg pubkey > /home/ubnt/wireguard/peer.pub
 ```
 
-
-
 Si queremos generar mas, tan solo cambiamos el 1 por un 2 por ejemplo y listo:
 
 ```bash
 wg genkey | tee /home/ubnt/wireguard/peer2.key | wg pubkey > /home/ubnt/wireguard/peer2.pub
 ```
 
-
-
-Necesitaremos la clave privada (`peerX.key`) que usaremos luego para configurar nuestra App.&#x20;
+Necesitaremos la clave privada (`peerX.key`) que usaremos luego para configurar nuestra App.
 
 Hacemos un cat a nuestra clave pública de nuestra peer
 
@@ -163,11 +143,9 @@ Hacemos un cat a nuestra clave pública de nuestra peer
 cat /home/ubnt/wireguard/peerX.pub
 ```
 
-y copiamos nuestra clave.&#x20;
+y copiamos nuestra clave.
 
-
-
-Ahora configuraremos nuestro peer, adaptarlo a vuestra configuración.&#x20;
+Ahora configuraremos nuestro peer, adaptarlo a vuestra configuración.
 
 <pre class="language-sh"><code class="lang-sh"><strong>configure
 </strong>set interfaces wireguard wg0 peer {{ peer1 pub key }} description "Android"
@@ -188,23 +166,19 @@ En el cliente, ya le asignas las redes a las cuales quieres tener acceso, si son
 
 {% hint style="info" %}
 `endpoint {{ your_sub_domain.domain.com }}:51820`\
-Aqui pon el mismo puerto que estableciste antes en la parte servidor.&#x20;
+Aqui pon el mismo puerto que estableciste antes en la parte servidor.
 {% endhint %}
 
 \
-Realizaremos estos pasos, tantas veces como peers queramos poner, recuerda siempre poner una pub key diferente a cada peer y la IP, que no tengan varios peers, misma IP.&#x20;
+Realizaremos estos pasos, tantas veces como peers queramos poner, recuerda siempre poner una pub key diferente a cada peer y la IP, que no tengan varios peers, misma IP.
 
+Entramos en el interfaz web del router, y veremos nuestro nuevo interfaz.
 
-
-Entramos en el interfaz web del router, y veremos nuestro nuevo interfaz.&#x20;
-
-<figure><img src="../.gitbook/assets/image (150).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (186).png" alt=""><figcaption></figcaption></figure>
 
 ###
 
 ### Configuración para cliente WireGuard
-
-
 
 Creamos un fichero de texto que guardaremos como `peer.conf`
 
@@ -227,37 +201,37 @@ PublicKey = {{ clave /config/auth/wireguard.pub }}
 
 ### Configurar cliente App WireGuard
 
-Nos descargamos la App para nuestro dispositivo. [Google Play](https://play.google.com/store/apps/details?id=com.wireguard.android) o  [App Store](https://apps.apple.com/es/app/wireguard/id1441195209)
+Nos descargamos la App para nuestro dispositivo. [Google Play](https://play.google.com/store/apps/details?id=com.wireguard.android) o [App Store](https://apps.apple.com/es/app/wireguard/id1441195209)
 
-Creamos una nueva configuración desde 0.&#x20;
+Creamos una nueva configuración desde 0.
 
-* **Nombre:** El que queramos.&#x20;
+* **Nombre:** El que queramos.
 * **Clave privada:** Pegamos el contenido de `/home/ubnt/wireguard/peer.key`
 * **Clave pública:** Se rellena automáticamente al poner la privada. (Que coincidirá con el `peer.pub`)
 * **Direcciones:** Una IPv4 del rango que definimos "[Configurar interface](configurar-wireguard-en-edgerouter-4-6p.md#configurar-interface)", en este tutorial `10.1.1.1/24`, pero no la `10.1.1.1,` que esa es reservada del wireguard, elige otra dentro del rango.
-* **Puerto:** El que hemos definimos anteriormente.&#x20;
+* **Puerto:** El que hemos definimos anteriormente.
 * **Servidor DNS:** podemos usar uno público, ejemplo `1.1.1.1,1.0.0.1` de Cloudflare, de Google `8.8.8.8,8.8.4.4` o mejor... si tenemos montado un [AdGuardHome](https://github.com/azagramac/adguardhome-docker) o un PiHole, podemos poner la IP del host donde lo tenemos, así evitamos tener publicidad también por la VPN 😎
 * **MTU:** lo dejamos en auto
 
-<figure><img src="../.gitbook/assets/image (154).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (189).png" alt="" width="375"><figcaption></figcaption></figure>
 
-Le añadimos un Par.&#x20;
+Le añadimos un Par.
 
 * **Clave pública:** Pegamos el contenido de `/config/auth/wireguard.pub`
 * **Clave precompartida:** Pegamos el contenido de `/config/auth/wireguard.psk`
 * **Keepalive:** El tiempo que definimos anteriormente en "[Configuración de Peers](configurar-wireguard-en-edgerouter-4-6p.md#configuracion-de-peers)"
-* **EndPoint:** EL dominio y puerto, el puerto es el definido en "[Definir reglas](configurar-wireguard-en-edgerouter-4-6p.md#definir-reglas)", `{domain}:{port}` que tengamos configurado para poder acceder al el, si tenemos un DDNS, lo pondremos en este campo.&#x20;
+* **EndPoint:** EL dominio y puerto, el puerto es el definido en "[Definir reglas](configurar-wireguard-en-edgerouter-4-6p.md#definir-reglas)", `{domain}:{port}` que tengamos configurado para poder acceder al el, si tenemos un DDNS, lo pondremos en este campo.
 * **IPs permitidas:** Aqui pondremos los rangos separados por "`,`" que queramos tener acceso, en lugar de poner el comodin `0.0.0.0/0`, podemos poner el rango de nuestra LAN, por ejemplo `192.16.1.0/24`, la que definimos en "[Configuración de peers](configurar-wireguard-en-edgerouter-4-6p.md#configuracion-de-peers)"
 
-<figure><img src="../.gitbook/assets/image (155).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (190).png" alt="" width="375"><figcaption></figcaption></figure>
 
 ### Resultados
 
-<figure><img src="../.gitbook/assets/image (156).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (191).png" alt="" width="375"><figcaption></figcaption></figure>
 
 En esta captura, vemos como conectado en la red móvil, con la VPN, filtramos la publicidad y además tenemos habilitado DoT[^1] y DoH[^2]. 😎
 
-<figure><img src="../.gitbook/assets/image (158).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (193).png" alt="" width="563"><figcaption></figcaption></figure>
 
 ### Test de velocidad.
 
@@ -265,9 +239,7 @@ En esta captura, vemos como conectado en la red móvil, con la VPN, filtramos la
 * **Operador:** Simyo
 * **VPN:** Conectado
 
-<figure><img src="../.gitbook/assets/image (8).png" alt="" width="375"><figcaption></figcaption></figure>
-
-
+<figure><img src="../.gitbook/assets/image (30).png" alt="" width="375"><figcaption></figcaption></figure>
 
 Si queremos ver desde el router el estado de los peers
 
@@ -301,8 +273,6 @@ peer: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   persistent keepalive: every 25 seconds
 ```
 
-
-
 y para ver una lista de los comandos ejecutados:
 
 ```bash
@@ -335,8 +305,6 @@ Interface    IP Address                        S/L  Description
 ---------    ----------                        ---  -----------                 
 wg0          10.1.1.1/24                      u/u  WireGuard
 ```
-
-
 
 A disfrutar! 😊
 

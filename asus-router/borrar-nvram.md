@@ -1,8 +1,8 @@
 # Borrar NVRAM
 
-Antes de instalar un firmware Merlin, o despues de una actualizacion del firmware OEM, se debe borrar la NVRAM. \
+Antes de instalar un firmware Merlin, o despues de una actualizacion del firmware OEM, se debe borrar la NVRAM.\
 \
-Un Ejemplo de una NVRAM, el fichero es muy largo, esto solo es un fragmento.&#x20;
+Un Ejemplo de una NVRAM, el fichero es muy largo, esto solo es un fragmento.
 
 ```bash
 wps_band_x=0
@@ -48,9 +48,9 @@ Ahora ya puedes encenderlo normalmente, e instalar el firmware merlin o configur
 \
 Por SSH, debemos previamente habilitar el ssh en el router, entramos en los ajustes del router y en "Administración / Sistema"
 
-![](<../.gitbook/assets/image (68).png>)
+![](<../.gitbook/assets/image (112).png>)
 
-Luego ya podremos entrar en el router por SSH.&#x20;
+Luego ya podremos entrar en el router por SSH.
 
 ```sh
 ssh user@ip_router
@@ -77,4 +77,3 @@ Y reiniciamos
 ```sh
 reboot
 ```
-

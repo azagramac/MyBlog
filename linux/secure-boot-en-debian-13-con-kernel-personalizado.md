@@ -216,7 +216,7 @@ Esto confirma que el certificado está presente en el conjunto de claves de conf
 
 #### 5.1. ❓ Por qué fue necesario
 
-El kernel personalizado [`6.19.14-ryzen9`](https://github.com/azagramac/linux-kernel) no disponía inicialmente de una firma EFI. \
+El kernel personalizado [`6.19.14-ryzen9`](https://github.com/azagramac/linux-kernel) no disponía inicialmente de una firma EFI.\
 La comprobación con `sbverify` mostraba que no había tabla de firmas.
 
 Con Secure Boot habilitado, un kernel sin una firma aceptada puede ser rechazado durante el arranque. Por tanto, se firmó la imagen con la clave propia inscrita en MOK.
@@ -239,7 +239,7 @@ sudo sbsign \
   /boot/vmlinuz-6.19.14-ryzen9
 ```
 
-El fichero de salida es una copia firmada de la imagen original.&#x20;
+El fichero de salida es una copia firmada de la imagen original.
 
 {% hint style="warning" %}
 **No se debe utilizar el mismo fichero como entrada y salida.**
@@ -684,5 +684,4 @@ A fecha de octubre de 2026, las verificaciones realizadas en el equipo dieron es
 
 **Resultado:** se consiguió utilizar el kernel personalizado y los módulos de VirtualBox con Secure Boot habilitado, manteniendo el kernel Debian alternativo disponible para recuperación.
 
-<figure><img src="../.gitbook/assets/image (220).png" alt=""><figcaption></figcaption></figure>
-
+<figure><img src="../.gitbook/assets/image (265).png" alt=""><figcaption></figcaption></figure>

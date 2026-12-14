@@ -1,10 +1,6 @@
 # Actualizar certificados K8S
 
-
-
-<figure><img src="../.gitbook/assets/image (43).png" alt=""><figcaption></figcaption></figure>
-
-
+<figure><img src="../.gitbook/assets/image (87).png" alt=""><figcaption></figcaption></figure>
 
 Lo primero verificamos cuando expiran los certificados actuales con el comando
 

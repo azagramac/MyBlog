@@ -8,7 +8,7 @@ icon: wifi
 
 # Upgrade Firmware WiFi Arduino GIGA
 
-<figure><img src="../.gitbook/assets/image (213).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (258).png" alt=""><figcaption></figcaption></figure>
 
 Requisitos:
 
@@ -18,20 +18,18 @@ Requisitos:
 \
 El proceso implica cargar una imagen binaria del firmware del módulo WiFi (y sus certificados asociados) en la memoria flash del coprocesador de comunicaciones mediante un sketch (`WiFiFirmwareUpdater`) ejecutado en el entorno Arduino Mbed OS. Este sketch establece una sesión de actualización a través del bus interno entre el MCU principal y el módulo inalámbrico, verificando la versión instalada y permitiendo su sobrescritura si es necesario.
 
-
-
 Antes de nada, instalamos el core de la placa Arduino GIGA R1 en Arduino IDE, y conectamos la placa por USB al ordenador.
 
-<figure><img src="../.gitbook/assets/image (206).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (255).png" alt=""><figcaption></figcaption></figure>
 
 En Arduino IDE:\
 _**File > Examples > STM32H747\_System > WiFiFirmwareUpdater**_
 
-<figure><img src="../.gitbook/assets/image (212).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (257).png" alt=""><figcaption></figcaption></figure>
 
 Se cargara el nuevo sketch, solamente le damos a **Upload** cuando termine, nos preguntara por el monitor serial si deseamos instalar el firmware, le decimos que si "`Y`".
 
-<figure><img src="../.gitbook/assets/image (211).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (256).png" alt=""><figcaption></figcaption></figure>
 
 Comenzara la actualización del firmware y actualizara los certificados.
 
@@ -85,4 +83,3 @@ It's now safe to reboot or disconnect your board.
 ```
 
 Desconectamos la placa y tendremos actualizado el firmware de la wifi y los certificados ✅
-

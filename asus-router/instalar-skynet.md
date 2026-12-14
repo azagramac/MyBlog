@@ -1,6 +1,6 @@
 # Instalar Skynet
 
-<figure><img src="../.gitbook/assets/image (54).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (98).png" alt=""><figcaption></figcaption></figure>
 
 **Requisitos**
 
@@ -8,7 +8,7 @@
 * USB conectado con al menos 4Gb libres en formato Ext4 (recomendable 8Gb, 2Gb para swap)
 * [Swap habilitada](habilitar-swap.md)<br>
 
-<figure><img src="../.gitbook/assets/image (49).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (93).png" alt=""><figcaption></figcaption></figure>
 
 **Instalación**
 
@@ -46,7 +46,7 @@ Y reiniciamos el router.
 
 Despues del reinicio, podemos comprobar su estado desde la WebUI del router.
 
-<figure><img src="../.gitbook/assets/image (46).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (90).png" alt=""><figcaption></figcaption></figure>
 
 Link skynet: [https://github.com/Adamm00/IPSet\_ASUS](https://github.com/Adamm00/IPSet_ASUS)
 
@@ -54,13 +54,7 @@ Link firmware merlin: [https://www.asuswrt-merlin.net/](https://www.asuswrt-merl
 
 Link listas: [https://github.com/JuanRodenas/Ubiquiti/tree/main/list](https://github.com/JuanRodenas/Ubiquiti/tree/main/list)
 
-
-
 Testado en Router RT-AX88U Pro, firmware Merlin v388.3\_0, SkyNet v7.4.4
-
-
-
-
 
 **Comandos disponibles**
 
@@ -78,8 +72,6 @@ firewall unban nomanual # This Unbans Everything But Manual Bans
 firewall unban all # This Unbans All Entries From Both Blacklists
 ```
 
-
-
 Ban Commands
 
 ```
@@ -90,8 +82,6 @@ firewall ban country "pk cn sa" # This Bans The Known IPs For The Specified Coun
 firewall ban asn AS123456 # This Bans the ASN Specified
 ```
 
-
-
 Banmalware Commands
 
 ```sh
@@ -101,8 +91,6 @@ firewall banmalware reset # This Will Reset Skynet Back To The Default Filter UR
 firewall banmalware exclude "list1.ipset|list2.ipset" # This Will Exclude Lists Matching The Names "list1.ipset list2.ipset" From The Current Filter (Quotes And Pipes Are Nessessary For Seperating Multiple Entries!)
 firewall banmalware exclude reset # This Will Reset The Exclusion List
 ```
-
-
 
 Whitelist Commands
 
@@ -119,16 +107,12 @@ firewall whitelist refresh # Regenerate Shared Whitelist Files
 firewall whitelist view ips|domains|imported # View Whitelist Entries Based On Category (Leave Blank For All)
 ```
 
-
-
 Import list
 
 ```sh
 firewall import blacklist URL_LIST # This Bans All IPs From URL/Local File With The Comment Apples
 firewall import whitelist URL_LIST # This Whitelists All IPs From URL/Local File With The Comment Apples
 ```
-
-
 
 Deport list
 
@@ -137,8 +121,6 @@ firewall deport blacklist URL_LIST # This Unbans All IPs From URL/Local File
 firewall deport whitelist URL_LIST # This Unwhitelists All IPs From URL/Local File
 ```
 
-
-
 Update Commands
 
 ```sh
@@ -146,8 +128,6 @@ firewall update # Standard Update Check - If Nothing Detected Exit
 firewall update check # Check For Updates Only - Wont Update If Detected
 firewall update -f # Force Update Even If No Changes Detected
 ```
-
-
 
 Settings Commands
 
@@ -172,8 +152,6 @@ firewall settings cdnwhitelist enable|disable # Enable/Disable CDN Whitelisting
 firewall settings webui enable|disable # Enable/Disable WebUI
 ```
 
-
-
 Debug Commands
 
 ```sh
@@ -186,8 +164,6 @@ firewall debug swap install|uninstall # Install/Uninstall SWAP File
 firewall debug backup # Backup Skynet Files To Skynets Install Directory With The Name "Skynet-Backup.tar.gz"
 firewall debug restore # Restore Backup Files From Skynets Install Directory With The Name "Skynet-Backup.tar.gz"
 ```
-
-
 
 Stats Commands
 

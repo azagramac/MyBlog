@@ -2,7 +2,7 @@
 
 Despues de instalar git, necesitamos una configuracion minima para subir nuestro codigo a github
 
-Lanzamos cada linea, no necesitamos permisos de root.&#x20;
+Lanzamos cada linea, no necesitamos permisos de root.
 
 ```shell
 git config --global credential.helper store
@@ -43,7 +43,7 @@ Y lo pegamos en nuestro panel de configuracion en Github
 
 [https://github.com/settings/ssh/new](https://github.com/settings/ssh/new)
 
-<figure><img src="../.gitbook/assets/image (42).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (86).png" alt=""><figcaption></figcaption></figure>
 
 Guardamos y probamos la conexion ssh
 

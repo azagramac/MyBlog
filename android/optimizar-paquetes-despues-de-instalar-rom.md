@@ -1,6 +1,6 @@
 # 📦 Optimizar paquetes
 
-<img src="../.gitbook/assets/image (63).png" alt="" data-size="line"> [Información oficial sobre rendimiento y perfiles en Android](https://developer.android.com/training/wearables/compose/performance?hl=es-419)
+<img src="../.gitbook/assets/image (107).png" alt="" data-size="line"> [Información oficial sobre rendimiento y perfiles en Android](https://developer.android.com/training/wearables/compose/performance?hl=es-419)
 
 ***
 
@@ -72,7 +72,7 @@ _(Si lo haces desde PC sin root, ejecuta `adb shell cmd package bg-dexopt-job`).
 
 En función de la potencia del dispositivo y de los paquetes instalados, tardará entre unos segundos y varios minutos en responder. Cuando finalice, devolverá `Success`:
 
-![](<../.gitbook/assets/image (64).png>)
+![](<../.gitbook/assets/image (108).png>)
 
 ***
 
