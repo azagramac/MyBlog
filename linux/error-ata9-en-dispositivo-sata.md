@@ -39,7 +39,7 @@ cat /sys/class/scsi_host/host*/link_power_management_policy
 
 Aplica el modo de máximo rendimiento en caliente para comprobar si los ruidos mecánicos o los errores del `dmesg` cesan de inmediato.
 
-```
+```shellscript
 echo "max_performance" | sudo tee /sys/class/scsi_host/host*/link_power_management_policy
 ```
 
@@ -60,14 +60,14 @@ Esta es la opción más limpia y directa. Fuerza al controlador AHCI del kernel 
     ```
 
 
-2.  ✍️ Añade el parámetro `ahci.mobile_lpm_policy=1` dentro de la línea `GRUB_CMDLINE_LINUX_DEFAULT`:text
+2.  ✍️ Añade el parámetro `ahci.mobile_lpm_policy=1` dentro de la línea `GRUB_CMDLINE_LINUX_DEFAULT`
 
     ```bash
     GRUB_CMDLINE_LINUX_DEFAULT="quiet splash ahci.mobile_lpm_policy=1"
     ```
 
 
-3.  🔄 Actualiza el cargador de arranque para asentar los cambios:bash
+3.  🔄 Actualiza el cargador de arranque para asentar los cambios
 
     ```bash
     sudo update-grub
@@ -88,14 +88,14 @@ Si prefieres mantener los parámetros de arranque limpios, puedes delegar el cam
     ```
 
 
-2.  📄 Crea un nuevo archivo de configuración:bash
+2.  📄 Crea un nuevo archivo de configuración
 
     ```bash
     sudo vim 50-power-save.rules
     ```
 
 
-3.  💾 Pega el siguiente contenido y guarda el archivo:text
+3.  💾 Pega el siguiente contenido y guarda el archivo
 
     ```bash
     ACTION=="add", SUBSYSTEM=="scsi_host", KERNEL=="host*", ATTR{link_power_management_policy}="max_performance"
