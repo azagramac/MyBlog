@@ -6,6 +6,7 @@
   * [🖥️ Instalar Termux](android/instalar-termux.md)
   * [📦 Optimizar paquetes](android/optimizar-paquetes-despues-de-instalar-rom.md)
   * [📺 Limpieza y optimización por ADB en Nokia Streaming Box 8010 (Android 14)](android/limpieza-y-optimizacion-por-adb-en-nokia-streaming-box-8010-android-14.md)
+  * [Audio en Android: Por qué el códec Bluetooth o tus auriculares no bastan](android/audio-en-android-por-que-el-codec-bluetooth-o-tus-auriculares-no-bastan.md)
   * [LineageOS, PlayIntegrityFix y playcurlNEXT](android/lineageos-playintegrityfix-y-playcurlnext.md)
   * [Habilitar VoLTE y VoWiFi OnePlus 8T](android/habilitar-volte-y-vowifi-oneplus-8t.md)
 * [🧪 Arduino](arduino/README.md)
